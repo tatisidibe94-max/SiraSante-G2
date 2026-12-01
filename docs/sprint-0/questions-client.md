@@ -1,51 +1,71 @@
-Les 10 questions essentielles à poser au client :
-1. Identification du patient
-« Lorsqu'un patient arrive pour la première fois au CSCOM, quelles informations doivent obligatoirement être enregistrées dans son dossier ? »
-Pourquoi ?
-Pour savoir exactement quelles données doivent apparaître dans la fiche patient.
+# Sprint 0 — Questions client
 
-2. Recherche des patients
-« Comment les agents retrouvent-ils actuellement le dossier d'un patient, et quelles informations utilisent-ils le plus souvent pour effectuer cette recherche ? »
- Pourquoi ?
-Le document indique la recherche par nom, téléphone ou numéro de dossier, mais cette question permet de comprendre la pratique réelle du centre.
+**Projet :** SiraSanté-G2  
+**Équipe :** SiraCare  
+**Client :** Médecin-chef du CSCOM Benkadi
 
-3. Doublons de patients
-« Que doit faire l'agent lorsqu'il trouve plusieurs patients ayant le même nom ou lorsque les informations saisies semblent correspondre à un patient déjà enregistré ? »
- Pourquoi ?
-C'est essentiel pour appliquer correctement la règle selon laquelle le système doit rechercher un patient existant avant d'en créer un nouveau. Fiche étudiant
+## Objectif
 
-4. Déroulement d'une visite
-« Pouvez-vous nous décrire, étape par étape, le parcours d'un patient depuis son arrivée au centre jusqu'à la fin de sa prise en charge ? »
-Pourquoi ?
-C'est probablement l'une des questions les plus importantes, car elle permet de comprendre tout le processus métier.
+Identifier les besoins du CSCOM Benkadi afin de concevoir un système d'information adapté à son fonctionnement.
 
-5. Paiement avant consultation
-« Dans quels cas un patient doit-il payer avant sa consultation, et comment doit-on gérer concrètement les cas d'urgence ou de paiement différé ? »
- Pourquoi ?
-Le document précise qu'il n'y a normalement pas de consultation sans ticket payé, sauf urgence validée par le médecin-chef. Il faut comprendre le processus exact. Fiche étudiant
+## Questions classées par ordre de priorité
 
-6. Mobile Money
-« Comment le caissier vérifie-t-il actuellement qu'un paiement par Orange Money ou autre Mobile Money a réellement été reçu ? »
-Pourquoi ?
-C'est une question directement liée à un problème réel du CSCOM : la vérification des paiements Mobile Money. Le document donne justement ce type de question comme exemple de bonne question au client. Fiche étudiant
+### Question 1 — Utilisateurs
 
-7. Clôture de la caisse
-« Comment se déroule actuellement la clôture quotidienne de la caisse et que doit faire le caissier lorsqu'il constate un écart ? »
-Pourquoi ?
-Cela vous aidera à bien concevoir le module M5 — Caisse, notamment la gestion des écarts et de la clôture. Fiche étudiant
+Qui utilisera l'application ?
 
-8. Informations importantes pour le médecin-chef
-« Quelles sont les informations que vous souhaitez consulter en priorité pour savoir rapidement ce qui se passe dans le centre ? »
-Pourquoi ?
-Le client a demandé un outil qui lui permette de savoir ce qui se passe dans son centre. Cette question peut vous aider à définir les futurs indicateurs et tableaux de bord. Fiche étudiant
+**Pourquoi ?** Identifier les acteurs du système.
 
-9. Rapports mensuels
-« Quelles informations doivent obligatoirement apparaître dans le rapport mensuel envoyé au District sanitaire, et sous quelle forme souhaitez-vous les obtenir ? »
-Pourquoi ?
-Le rapport mensuel est actuellement un problème important et votre application doit prévoir un module de rapports et tableau de bord. Fiche étudiant Fiche étudiant
+### Question 2 — Identification du patient
 
-10. Rendez-vous et rappels
-« Comment souhaitez-vous organiser les rappels de rendez-vous pour les consultations prénatales et les vaccinations, et quelles informations doivent être communiquées au patient ? »
-Pourquoi ?
-Cette question vous aidera à concevoir correctement le module M7 — Rappels SMS, même si ce module n'est demandé qu'au niveau de la conception.
+Quelles informations faut-il enregistrer sur un patient ?
 
+**Pourquoi ?** Déterminer les informations nécessaires à la création de la fiche patient.
+
+### Question 3 — Parcours du patient
+
+Quel est le parcours d'un patient au CSCOM ?
+
+**Pourquoi ?** Comprendre le processus de prise en charge du patient.
+
+### Question 4 — Urgences médicales
+
+Comment prenez-vous en charge un patient en urgence sans argent ?
+
+**Pourquoi ?** Définir les conditions de prise en charge avec paiement différé.
+
+### Question 5 — Mode de paiement
+
+Quel mode de paiement utilisez-vous actuellement ?
+
+**Pourquoi ?** Identifier le mode de paiement utilisé au CSCOM.
+
+### Question 6 — Gestion de la caisse
+
+Quelles difficultés rencontrez-vous dans la gestion de la caisse ?
+
+**Pourquoi ?** Identifier les besoins de traçabilité financière.
+
+### Question 7 — Correction des tickets
+
+Que faut-il fournir en cas d'erreur sur un ticket ?
+
+**Pourquoi ?** Définir les conditions de correction des tickets.
+
+### Question 8 — Tableau de bord
+
+Quels indicateurs souhaitez-vous voir sur le tableau de bord ?
+
+**Pourquoi ?** Identifier les informations nécessaires au suivi des activités du centre.
+
+### Question 9 — Rendez-vous
+
+Quels soins nécessitent des rendez-vous ?
+
+**Pourquoi ?** Identifier les besoins liés à la planification des rendez-vous.
+
+### Question 10 — Fonctionnement hors-ligne
+
+Souhaitez-vous que l'application fonctionne sans Internet ?
+
+**Pourquoi ?** Déterminer les besoins liés au fonctionnement hors-ligne.
