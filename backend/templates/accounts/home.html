@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bienvenue dans SiraSanté</h1>
+<div class="card">
+<p>Votre rôle : <strong>{{ user.get_role_display }}</strong></p>
+{% if user.role == "MEDECIN_CHEF" %}
+<p><a href="{% url 'create_account' %}">Créer un compte du personnel</a></p>
+<p><a href="{% url 'medical_demo' %}">Ouvrir la page médicale de démonstration</a></p>
+{% else %}
+<p>Les informations médicales ne sont pas accessibles avec votre rôle.</p>
+{% endif %}
+</div>
+{% endblock %}

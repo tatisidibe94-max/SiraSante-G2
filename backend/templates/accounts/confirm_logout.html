@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Déconnexion</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>Voulez-vous vous déconnecter ?</p>
+    <button type="submit">Confirmer la déconnexion</button>
+</form>
+{% endblock %}
