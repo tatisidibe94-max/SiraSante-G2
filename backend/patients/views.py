@@ -22,19 +22,44 @@ def rechercher_patients(request):
     })
 
 def creer_patient(request):
+    doublon_existant = None
+
     if request.method == 'POST':
         form = PatientForm(request.POST)
+        forcer_creation = request.POST.get('forcer_creation') == '1'
+
         if form.is_valid():
-            patient = form.save()
-            messages.success(
-                request,
-                f"Dossier créé avec succès ! Numéro attribué : {patient.numero_dossier}"
-            )
-            return redirect('detail_patient', id_patient=patient.id_patient)
+            nom = form.cleaned_data['nom'].strip()
+            date_naissance = form.cleaned_data['date_naissance']
+            telephone = form.cleaned_data['telephone'].strip()
+
+            # Règle RG02 : Doublon = nom + date de naissance + téléphone
+            if not forcer_creation:
+                doublon_existant = Patient.objects.filter(
+                    nom__iexact=nom,
+                    date_naissance=date_naissance,
+                    telephone=telephone
+                ).first()
+
+            if doublon_existant:
+                messages.warning(
+                    request,
+                    f"Doublon détecté (RG02) : {doublon_existant.prenom} {doublon_existant.nom} ({doublon_existant.numero_dossier}) existe déjà."
+                )
+            else:
+                patient = form.save()
+                messages.success(
+                    request,
+                    f"Dossier créé avec succès ! Numéro attribué : {patient.numero_dossier}"
+                )
+                return redirect('detail_patient', id_patient=patient.id_patient)
     else:
         form = PatientForm()
 
-    return render(request, 'patients/creer_patient.html', {'form': form})
+    return render(request, 'patients/creer_patient.html', {
+        'form': form,
+        'doublon_existant': doublon_existant,
+    })
 
 def detail_patient(request, id_patient):
     patient = get_object_or_404(Patient, id_patient=id_patient)

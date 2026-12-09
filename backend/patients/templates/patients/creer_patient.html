@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>SiraSanté — Nouveau Patient (US04 & US06)</title>
+  <title>SiraSanté — Nouveau Patient (US06)</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #f4f7f6; color: #1e293b; margin: 0; padding: 30px; }
     .container { max-width: 650px; margin: 0 auto; background: #fff; padding: 28px 32px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
@@ -32,21 +32,20 @@
     </div>
 
     <h1>Enregistrer un nouveau patient</h1>
-    <p class="sub">Vérification automatique des doublons (RG02) et attribution du numéro BKD-2026-NNNNN (RG01).</p>
+    <p class="sub">Détection automatique des doublons (RG02) avant création du dossier.</p>
 
     {% if doublon_existant %}
       <div class="alert-doublon">
         <strong>⚠️ Doublon potentiel détecté (RG02) !</strong><br>
-        Un patient avec le même nom, la même date de naissance et le même téléphone existe déjà :<br>
-        <strong>{{ doublon_existant.numero_dossier }} — {{ doublon_existant.prenom }} {{ doublon_existant.nom }}</strong> (Tél : {{ doublon_existant.telephone }})
+        Un dossier similaire existe déjà pour <strong>{{ doublon_existant.prenom }} {{ doublon_existant.nom }}</strong> ({{ doublon_existant.numero_dossier }} · Tél : {{ doublon_existant.telephone }}).
 
         <div class="alert-actions">
-          <a href="{% url 'detail_patient' doublon_existant.id_patient %}" class="btn-link">Ouvrir le dossier existant</a>
+          <a href="{% url 'detail_patient' doublon_existant.id_patient %}" class="btn-link">Consulter le dossier existant</a>
           <form method="post" style="margin:0;">
             {% csrf_token %}
             {% for field in form %}{{ field.as_hidden }}{% endfor %}
             <input type="hidden" name="forcer_creation" value="1">
-            <button type="submit" class="btn-warn">Ignorer et créer un nouveau dossier</button>
+            <button type="submit" class="btn-warn">Créer quand même</button>
           </form>
         </div>
       </div>
