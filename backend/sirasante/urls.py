@@ -21,5 +21,5 @@ from django.shortcuts import redirect
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('patients/', include('patients.urls')),
-    path('', lambda request: redirect('creer_patient')),
+    path('', lambda request: redirect('rechercher_patients')),
 ]

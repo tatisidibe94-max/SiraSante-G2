@@ -2,11 +2,12 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>SiraSanté — Nouveau Patient (US04)</title>
+  <title>SiraSanté — Nouveau Patient (US04 & US06)</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #f4f7f6; color: #1e293b; margin: 0; padding: 30px; }
     .container { max-width: 650px; margin: 0 auto; background: #fff; padding: 28px 32px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
-    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .brand { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
     .logo { width: 34px; height: 34px; background: #0b7a53; color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; }
     h1 { font-size: 21px; margin: 0 0 6px; }
     p.sub { color: #64748b; font-size: 13px; margin: 0 0 20px; }
@@ -14,17 +15,42 @@
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
     input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; box-sizing: border-box; }
     .btn { background: #0b7a53; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; width: 100%; margin-top: 10px; }
-    .btn:hover { background: #096343; }
+    .btn-warn { background: #c2410c; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-link { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-block; }
+    .alert-doublon { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; padding: 16px; border-radius: 10px; margin-bottom: 18px; font-size: 14px; }
+    .alert-actions { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="brand">
-      <div class="logo">+</div>
-      <div><strong>SiraSanté</strong> · CSCOM Benkadi</div>
+      <div class="brand-left">
+        <div class="logo">+</div>
+        <div><strong>SiraSanté</strong> · CSCOM Benkadi</div>
+      </div>
+      <a href="{% url 'rechercher_patients' %}" class="btn-link">← Retour recherche</a>
     </div>
+
     <h1>Enregistrer un nouveau patient</h1>
-    <p class="sub">Un numéro de dossier unique (RG01) sera généré automatiquement.</p>
+    <p class="sub">Vérification automatique des doublons (RG02) et attribution du numéro BKD-2026-NNNNN (RG01).</p>
+
+    {% if doublon_existant %}
+      <div class="alert-doublon">
+        <strong>⚠️ Doublon potentiel détecté (RG02) !</strong><br>
+        Un patient avec le même nom, la même date de naissance et le même téléphone existe déjà :<br>
+        <strong>{{ doublon_existant.numero_dossier }} — {{ doublon_existant.prenom }} {{ doublon_existant.nom }}</strong> (Tél : {{ doublon_existant.telephone }})
+
+        <div class="alert-actions">
+          <a href="{% url 'detail_patient' doublon_existant.id_patient %}" class="btn-link">Ouvrir le dossier existant</a>
+          <form method="post" style="margin:0;">
+            {% csrf_token %}
+            {% for field in form %}{{ field.as_hidden }}{% endfor %}
+            <input type="hidden" name="forcer_creation" value="1">
+            <button type="submit" class="btn-warn">Ignorer et créer un nouveau dossier</button>
+          </form>
+        </div>
+      </div>
+    {% endif %}
 
     <form method="post">
       {% csrf_token %}
