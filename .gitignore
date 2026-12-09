@@ -1,0 +1,19 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environnements virtuels
+venv/
+.venv/
+env/
+
+# Bases de données locales
+*.sqlite3
+
+# Django
+staticfiles/
+media/
+
+# Variables sensibles
+.env
