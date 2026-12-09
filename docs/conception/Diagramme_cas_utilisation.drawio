@@ -1,0 +1,294 @@
+<mxfile host="Electron" agent="ChatGPT" pages="3">
+  <diagram id="p0" name="01 — Accès et dossier patient">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;" value="01 — Accès et dossier patient" vertex="1">
+          <mxGeometry height="45" width="1500" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fontStyle=1;fontSize=18;strokeWidth=2;fillColor=none;" value="Système SiraSanté — CSCOM Benkadi" vertex="1">
+          <mxGeometry height="790" width="1000" x="300" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="mod0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=8;fontStyle=1;fontSize=16;strokeColor=#6c8ebf;fillColor=#dae8fc;opacity=22;" value="M1 — Authentification et gestion des rôles" vertex="1">
+          <mxGeometry height="705" width="450" x="330" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_login" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Se connecter" vertex="1">
+          <mxGeometry height="48" width="195" x="330" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_create" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Créer un compte du personnel" vertex="1">
+          <mxGeometry height="48" width="195" x="540" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_role" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Attribuer ou modifier un rôle" vertex="1">
+          <mxGeometry height="48" width="195" x="510" y="728" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_audit" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Consulter le journal des actions sensibles" vertex="1">
+          <mxGeometry height="48" width="195" x="620" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="mod1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=8;fontStyle=1;fontSize=16;strokeColor=#6c8ebf;fillColor=#dae8fc;opacity=22;" value="M2 — Dossier patient" vertex="1">
+          <mxGeometry height="681" width="450" x="820" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_patient" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Créer un dossier patient" vertex="1">
+          <mxGeometry height="48" width="195" x="947.5" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_search" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Rechercher un patient" vertex="1">
+          <mxGeometry height="48" width="195" x="990" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_dup" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Détecter les doublons" vertex="1">
+          <mxGeometry height="48" width="195" x="845" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_visit" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Enregistrer une visite" vertex="1">
+          <mxGeometry height="48" width="195" x="1010" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_accueil" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Agent d’accueil" vertex="1">
+          <mxGeometry height="90" width="110" x="70" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_soignant" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Soignant habilité" vertex="1">
+          <mxGeometry height="90" width="110" x="70" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_chief" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Médecin-chef&#xa;(administrateur)" vertex="1">
+          <mxGeometry height="90" width="110" x="1370" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="p1_accueil" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_login" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="p1_accueil" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_patient" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="p1_accueil" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_search" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="p1_accueil" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_dup" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="p1_accueil" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_visit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="p1_soignant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_login" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="p1_soignant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_search" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="p1_soignant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_visit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="p1_chief" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_login" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="p1_chief" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_create" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="p1_chief" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_role" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1220" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="p1_chief" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p1_audit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note0" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=left;spacing=5;" value="Le médecin-chef administre les comptes et les rôles, et supervise les activités du CSCOM." vertex="1">
+          <mxGeometry height="35" width="940" x="330" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=left;spacing=5;" value="Le hors-ligne et la synchronisation sont des exigences transversales ; ils seront décrits dans les exigences non fonctionnelles." vertex="1">
+          <mxGeometry height="35" width="940" x="330" y="945" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p1" name="02 — Soins et pharmacie">
+    <mxGraphModel dx="2124" dy="1002" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;" value="02 — Soins et pharmacie" vertex="1">
+          <mxGeometry height="45" width="1500" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fontStyle=1;fontSize=18;strokeWidth=2;fillColor=none;" value="Système SiraSanté — CSCOM Benkadi" vertex="1">
+          <mxGeometry height="790" width="1000" x="300" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="mod0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=8;fontStyle=1;fontSize=16;strokeColor=#6c8ebf;fillColor=#dae8fc;opacity=22;" value="M3 — Consultations et rendez-vous" vertex="1">
+          <mxGeometry height="455" width="450" x="330" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_consult" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Enregistrer une consultation" vertex="1">
+          <mxGeometry height="48" width="195" x="355" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_prescribe" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Enregistrer une prescription" vertex="1">
+          <mxGeometry height="48" width="195" x="570" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_appt" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Planifier un rendez-vous CPN ou vaccination" vertex="1">
+          <mxGeometry height="48" width="195" x="402" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_follow" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Enregistrer le suivi du rendez-vous" vertex="1">
+          <mxGeometry height="48" width="195" x="580" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="mod1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=8;fontStyle=1;fontSize=16;strokeColor=#6c8ebf;fillColor=#dae8fc;opacity=22;" value="M4 — Pharmacie et gestion du stock" vertex="1">
+          <mxGeometry height="260" width="450" x="820" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_stockin" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Enregistrer une entrée de stock" vertex="1">
+          <mxGeometry height="48" width="390" x="845" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_stockout" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Délivrer un produit selon FEFO" vertex="1">
+          <mxGeometry height="48" width="390" x="845" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_alert" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Consulter les alertes de stock et péremption" vertex="1">
+          <mxGeometry height="48" width="390" x="845" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_soignant" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Soignant habilité" vertex="1">
+          <mxGeometry height="90" width="110" x="70" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_pharma" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Agent de pharmacie" vertex="1">
+          <mxGeometry height="90" width="110" x="1370" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_chief" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Médecin-chef" vertex="1">
+          <mxGeometry height="90" width="110" x="70" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="p2_soignant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p2_consult" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="p2_soignant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p2_prescribe" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="p2_soignant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p2_appt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="p2_soignant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p2_follow" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="p2_pharma" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p2_stockin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="p2_pharma" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p2_stockout" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="p2_pharma" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p2_alert" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="p2_prescribe" style="endArrow=block;endFill=0;dashed=1;html=1;rounded=0;strokeWidth=1.3;" target="p2_consult" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note0" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=left;spacing=5;" value="La prescription complète une consultation lorsque cela est nécessaire ; elle n’est pas systématique." vertex="1">
+          <mxGeometry height="35" width="940" x="330" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=left;spacing=5;" value="La règle FEFO signifie : délivrer en priorité le lot dont la date de péremption est la plus proche." vertex="1">
+          <mxGeometry height="35" width="940" x="330" y="945" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p2" name="03 — Caisse, supervision et rappels">
+    <mxGraphModel dx="2210" dy="1043" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;" value="03 — Caisse, supervision et rappels" vertex="1">
+          <mxGeometry height="45" width="1500" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fontStyle=1;fontSize=18;strokeWidth=2;fillColor=none;" value="Système SiraSanté — CSCOM Benkadi" vertex="1">
+          <mxGeometry height="790" width="1000" x="300" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="mod0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=8;fontStyle=1;fontSize=16;strokeColor=#6c8ebf;fillColor=#dae8fc;opacity=22;" value="M5 — Caisse et paiements" vertex="1">
+          <mxGeometry height="385" width="450" x="330" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ticket" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Émettre un ticket" vertex="1">
+          <mxGeometry height="48" width="195" x="355" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_pay" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Encaisser un ticket (espèces / Orange Money)" vertex="1">
+          <mxGeometry height="48" width="195" x="587" y="217" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_close" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Clôturer la caisse journalière" vertex="1">
+          <mxGeometry height="48" width="195" x="355" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_emerg" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Autoriser une prise en charge urgente" vertex="1">
+          <mxGeometry height="48" width="195" x="585" y="308.5" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_commit" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Enregistrer l’engagement de paiement différé" vertex="1">
+          <mxGeometry height="48" width="195" x="330" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_cancel" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Autoriser l’annulation d’un ticket" vertex="1">
+          <mxGeometry height="48" width="195" x="570" y="378" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_reason" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Saisir le motif et tracer l’annulation" vertex="1">
+          <mxGeometry height="48" width="195" x="355" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="mod1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=8;fontStyle=1;fontSize=16;strokeColor=#6c8ebf;fillColor=#dae8fc;opacity=22;" value="M6 — Tableau de bord et rapports" vertex="1">
+          <mxGeometry height="375" width="450" x="820" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_dash" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Consulter le tableau de bord" vertex="1">
+          <mxGeometry height="48" width="390" x="845" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_report" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Générer le rapport mensuel" vertex="1">
+          <mxGeometry height="48" width="390" x="870" y="378" as="geometry" />
+        </mxCell>
+        <mxCell id="mod2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=8;fontStyle=1;fontSize=16;strokeColor=#6c8ebf;fillColor=#dae8fc;opacity=22;" value="M7 — Rappels SMS" vertex="1">
+          <mxGeometry height="260" width="450" x="340" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_sms" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#365f91;fontSize=13;spacing=4;" value="Déclencher un rappel SMS J-1" vertex="1">
+          <mxGeometry height="48" width="390" x="390" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_cash" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Caissier" vertex="1">
+          <mxGeometry height="90" width="110" x="70" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_chief" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Médecin-chef&#xa;(administrateur)" vertex="1">
+          <mxGeometry height="90" width="110" x="1370" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_reports" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Responsable des rapports" vertex="1">
+          <mxGeometry height="90" width="110" x="1370" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_om" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Service Orange Money" vertex="1">
+          <mxGeometry height="90" width="110" x="70" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_smsgw" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="Passerelle SMS" vertex="1">
+          <mxGeometry height="90" width="110" x="1370" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="p3_cash" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p3_ticket" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="p3_cash" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p3_pay" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="p3_cash" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p3_close" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="p3_chief" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p3_emerg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="p3_chief" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p3_cancel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="p3_chief" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p3_dash" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="p3_chief" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p3_report" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="p3_reports" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p3_report" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="p3_om" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p3_pay" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="p3_smsgw" style="endArrow=none;html=1;rounded=0;strokeWidth=1.3;" target="p3_sms" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="p3_emerg" style="endArrow=block;endFill=0;dashed=1;html=1;rounded=0;strokeWidth=1.3;" target="p3_commit" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="p3_cancel" style="endArrow=block;endFill=0;dashed=1;html=1;rounded=0;strokeWidth=1.3;" target="p3_reason" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note0" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=left;spacing=5;" value="Une urgence peut être prise en charge avant paiement, avec un engagement signé à régulariser." vertex="1">
+          <mxGeometry height="35" width="940" x="330" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=left;spacing=5;" value="L’annulation d’un ticket exige une autorisation et un motif conservé dans la traçabilité." vertex="1">
+          <mxGeometry height="35" width="940" x="330" y="945" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=left;spacing=5;" value="Les acteurs et associations représentent les responsabilités métier ; les droits précis restent définis par la matrice des rôles." vertex="1">
+          <mxGeometry height="35" width="940" x="330" y="990" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

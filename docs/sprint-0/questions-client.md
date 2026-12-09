@@ -69,3 +69,13 @@ Quels soins nécessitent des rendez-vous ?
 Souhaitez-vous que l'application fonctionne sans Internet ?
 
 **Pourquoi ?** Déterminer les besoins liés au fonctionnement hors-ligne.
+
+## Précision sur l'utilisation de cette liste
+
+Cette liste contient les 10 questions préparées par l'équipe SiraCare G2 dans le cadre du Sprint 0.
+
+Lors de l'entretien collectif avec le client, 4 questions ont été sélectionnées par le professeur parmi celles proposées par notre groupe. Les autres groupes ont également participé à cette préparation. Au total, 16 questions ont été abordées pendant l'entretien.
+
+Les questions et les réponses recueillies lors de cet échange sont présentées dans le document `rapport-entretien-client.md`.
+
+Cette liste conserve donc la trace du travail de préparation réalisé par notre équipe.

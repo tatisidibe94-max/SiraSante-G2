@@ -1,54 +1,76 @@
 # Charte d'équipe — SiraSanté-G2
 
-## Nom de l'équipe
+## 1. Présentation de l'équipe
 
-SiraCare — Groupe 2.
+**Nom de l'équipe :** SiraCare — Groupe 2  
+**Projet :** SiraSanté
 
-## Membres et rôles du Sprint 0
+L'équipe est composée de quatre membres :
 
-| Membre | Rôle |
-|---|---|
-| Fatoumata Idrissa Sidibe | Product Owner |
-| Hawa Diallo | Développeur |
-| Fatoumata B. Diakite |Scrum Master   |
-| Soulaymane Fomba | Développeur |
+- Fatoumata Idrissa Sidibe
+- Hawa Diallo
+- Fatoumata B. Diakite
+- Soulaymane Fomba
 
-Les coordonnées et les points forts de chaque membre restent à compléter par l'équipe.
+## 2. Organisation des rôles et des responsabilités
 
-## Organisation
+L'équipe adopte une organisation collaborative dans laquelle les responsabilités sont réparties entre les membres et peuvent évoluer au cours du projet.
 
-- Canal de communication : WhatsApp.
-- Créneaux de travail : à définir collectivement.
-- Heure du Daily Scrum : 20 h, à valider collectivement.
-- Format : échange quotidien sur WhatsApp.
-- Outil de suivi : GitHub Projects.
+Les rôles de Product Owner, Scrum Master et Développeur ont notamment été attribués pendant le Sprint 0. Cette répartition ne constitue pas une attribution définitive.
 
-## Déroulement du Daily Scrum
+Les responsabilités tournent chaque semaine afin de permettre à chaque membre de participer aux différentes activités, de développer ses compétences et de mieux comprendre le fonctionnement global du projet.
 
-Chaque membre présente :
+La répartition des responsabilités de chaque semaine est communiquée à l'ensemble de l'équipe.
 
-- Le travail réalisé.
-- Le travail prévu.
-- Les difficultés rencontrées.
+## 3. Communication et collaboration
 
-## Gestion des difficultés
+- **Canal de communication :** WhatsApp.
+- **Outil de suivi du projet :** GitHub Projects.
+- **Daily Scrum :** échange quotidien prévu à 20 h sur WhatsApp.
 
-Lorsqu'un membre rencontre une difficulté, il informe l'équipe. Le Scrum Master facilite la recherche d'une solution et propose, si nécessaire, une réorganisation des tâches.
+Les membres utilisent ces outils pour partager les informations, coordonner les activités et suivre l'avancement du travail.
 
-En cas de retard, le membre concerné informe l'équipe afin de convenir d'une nouvelle échéance.
+## 4. Déroulement du Daily Scrum
 
-## Engagements de l'équipe
+Chaque membre présente brièvement :
 
-- Respecter les responsabilités attribuées.
-- Communiquer régulièrement.
-- Participer aux activités du projet.
-- Effectuer des commits explicites sur GitHub.
-- Respecter la confidentialité des données.
+- Le travail réalisé depuis le dernier point.
+- Le travail prévu pour la prochaine période.
+- Les difficultés ou obstacles rencontrés.
 
-## Dépôt Git
+Cette réunion permet de maintenir une bonne coordination et d'identifier rapidement les problèmes qui pourraient ralentir le projet.
 
+## 5. Gestion des difficultés et des retards
+
+Lorsqu'un membre rencontre une difficulté, il en informe l'équipe afin de rechercher une solution collectivement.
+
+En cas de retard, le membre concerné communique sur la situation pour permettre à l'équipe de réorganiser les tâches et de convenir des ajustements nécessaires.
+
+Le membre qui assume le rôle de Scrum Master pendant la semaine facilite les échanges et aide l'équipe à résoudre les blocages.
+
+## 6. Engagements collectifs
+
+Chaque membre s'engage à :
+
+- Participer activement aux activités du projet.
+- Respecter les décisions prises collectivement.
+- Communiquer régulièrement sur l'avancement de son travail.
+- Respecter les délais convenus par l'équipe.
+- Aider les autres membres en cas de difficulté.
+- Effectuer des commits explicites et compréhensibles sur GitHub.
+- Respecter les règles de confidentialité concernant les informations du CSCOM.
+
+## 7. Gestion du code et suivi du projet
+
+**Dépôt GitHub :**  
 https://github.com/tatisidibe94-max/SiraSante-G2
 
-## Outil de suivi
+**Outil de suivi :** GitHub Projects.
 
-GitHub Projects — lien du tableau à compléter.
+Le dépôt GitHub centralise le code source et les modifications du projet. GitHub Projects permet de suivre les tâches, leur répartition et leur état d'avancement.
+
+## 8. Principe de collaboration
+
+L'équipe privilégie la communication, l'entraide, le partage des connaissances et la participation de tous les membres.
+
+La rotation des responsabilités permet d'éviter qu'un seul membre soit systématiquement chargé d'une activité et favorise une compréhension collective du projet.

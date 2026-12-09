@@ -13,8 +13,16 @@
 ## 2. Objectif de l'entretien
 
 L'entretien vise à comprendre le fonctionnement actuel du CSCOM Benkadi, à identifier les difficultés rencontrées par le personnel et à recueillir les besoins nécessaires à la conception du système d'information SiraSanté.
+## 3. Déroulement de l'entretien et origine des questions
 
-## 3. Questions et réponses
+Dans le cadre du Sprint 0, notre groupe G2 a préparé une liste de 10 questions destinées au médecin-chef du CSCOM Benkadi. Lors de l'entretien collectif, le professeur a sélectionné 4 questions dans la liste de chaque groupe afin de structurer les échanges avec le client.
+
+Au total, 16 questions ont ainsi été abordées et leurs réponses ont été recueillies pendant l'entretien.
+
+Le présent rapport rassemble ces 16 questions, reformulées pour faciliter leur compréhension, ainsi que les réponses communiquées par le client et les solutions envisagées par notre équipe.
+
+Le document `questions-client.md` conserve la liste initiale des 10 questions préparées par notre groupe. Il constitue une trace distincte du travail de préparation et ne doit donc pas être confondu avec le compte rendu global de l'entretien.
+## 4. Questions et réponses
 
 Les questions suivantes sont reformulées à partir des réponses recueillies pendant l'entretien. Les solutions proposées constituent des orientations pour la conception du système.
 
@@ -120,9 +128,9 @@ Les questions suivantes sont reformulées à partir des réponses recueillies pe
 
 **Réponse du client :** Oui, l'application doit pouvoir fonctionner même en l'absence de connexion Internet.
 
-**Solution envisagée :** Prévoir un mécanisme de stockage local et de synchronisation des données lorsque la connexion est rétablie.
+****Solution envisagée :** Étudier une architecture permettant de poursuivre certaines opérations en l'absence de connexion Internet. Les modalités de stockage local, de synchronisation et de résolution des conflits devront être définies séparément, en tenant compte de la sensibilité des données médicales et financières.
 
-## 4. Synthèse des besoins
+## 5. Synthèse des besoins
 
 ### Besoins fonctionnels
 
@@ -146,7 +154,7 @@ Les questions suivantes sont reformulées à partir des réponses recueillies pe
 - Confidentialité des informations médicales.
 - Traçabilité des opérations.
 
-## 5. Points restant à clarifier
+## 6. Points restant à clarifier
 
 Certaines informations n'ont pas été suffisamment détaillées pendant l'entretien :
 
@@ -161,7 +169,7 @@ Les fonctionnalités correspondantes seront étudiées à partir du cahier des c
 
 Le fonctionnement pendant les coupures d'électricité nécessitera également une solution matérielle adaptée.
 
-## 6. Conclusion
+## 7. Conclusion
 
 L'entretien a permis d'identifier les principaux besoins du CSCOM Benkadi ainsi que ses contraintes techniques et organisationnelles.
 
