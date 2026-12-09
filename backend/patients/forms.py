@@ -1,6 +1,5 @@
 from django import forms
-from .models import Patient
-
+from .models import Patient, Visite
 
 class PatientForm(forms.ModelForm):
     class Meta:
@@ -13,4 +12,13 @@ class PatientForm(forms.ModelForm):
             'adresse': forms.TextInput(attrs={'placeholder': 'Ex: Bako Djikoroni, Rue 412'}),
             'telephone': forms.TextInput(attrs={'placeholder': 'Ex: 76 12 34 56'}),
             'numero_contact': forms.TextInput(attrs={'placeholder': 'Contact d’urgence (facultatif)'}),
+        }
+
+class VisiteForm(forms.ModelForm):
+    class Meta:
+        model = Visite
+        fields = ['service', 'assurance', 'urgence', 'motif_urgence']
+        widgets = {
+            'assurance': forms.TextInput(attrs={'placeholder': 'Ex: AMO, Mutuelle ou Aucune'}),
+            'motif_urgence': forms.Textarea(attrs={'rows': 2, 'placeholder': 'À remplir uniquement en cas d’urgence'}),
         }

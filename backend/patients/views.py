@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.db.models import Q
-from .models import Patient
-from .forms import PatientForm
+from .models import Patient, Visite
+from .forms import PatientForm, VisiteForm
 
 def rechercher_patients(request):
     query = request.GET.get('q', '').strip()
@@ -33,7 +33,6 @@ def creer_patient(request):
             date_naissance = form.cleaned_data['date_naissance']
             telephone = form.cleaned_data['telephone'].strip()
 
-            # Règle RG02 : Doublon = nom + date de naissance + téléphone
             if not forcer_creation:
                 doublon_existant = Patient.objects.filter(
                     nom__iexact=nom,
@@ -63,4 +62,31 @@ def creer_patient(request):
 
 def detail_patient(request, id_patient):
     patient = get_object_or_404(Patient, id_patient=id_patient)
-    return render(request, 'patients/detail_patient.html', {'patient': patient})
+    visites = patient.visites.all().order_by('-date_arrivee')
+    return render(request, 'patients/detail_patient.html', {
+        'patient': patient,
+        'visites': visites,
+    })
+
+def enregistrer_visite(request, id_patient):
+    patient = get_object_or_404(Patient, id_patient=id_patient)
+    if request.method == 'POST':
+        form = VisiteForm(request.POST)
+        if form.is_valid():
+            visite = form.save(commit=False)
+            visite.patient = patient
+            if request.user.is_authenticated:
+                visite.agent_reception = request.user
+            visite.save()
+            messages.success(
+                request,
+                f"Visite enregistrée pour {patient.prenom} {patient.nom} ({visite.get_service_display()})."
+            )
+            return redirect('detail_patient', id_patient=patient.id_patient)
+    else:
+        form = VisiteForm()
+
+    return render(request, 'patients/enregistrer_visite.html', {
+        'patient': patient,
+        'form': form,
+    })
