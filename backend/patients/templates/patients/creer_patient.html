@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>SiraSanté — Nouveau Patient (US04)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f7f6; color: #1e293b; margin: 0; padding: 30px; }
+    .container { max-width: 650px; margin: 0 auto; background: #fff; padding: 28px 32px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .logo { width: 34px; height: 34px; background: #0b7a53; color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; }
+    h1 { font-size: 21px; margin: 0 0 6px; }
+    p.sub { color: #64748b; font-size: 13px; margin: 0 0 20px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; box-sizing: border-box; }
+    .btn { background: #0b7a53; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; width: 100%; margin-top: 10px; }
+    .btn:hover { background: #096343; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <div class="logo">+</div>
+      <div><strong>SiraSanté</strong> · CSCOM Benkadi</div>
+    </div>
+    <h1>Enregistrer un nouveau patient</h1>
+    <p class="sub">Un numéro de dossier unique (RG01) sera généré automatiquement.</p>
+
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<small style="color:#b91c1c;">{{ field.errors.0 }}</small>{% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Enregistrer le dossier patient</button>
+    </form>
+  </div>
+</body>
+</html>

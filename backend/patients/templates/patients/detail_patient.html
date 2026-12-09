@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>SiraSanté — Fiche {{ patient.numero_dossier }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f7f6; color: #1e293b; margin: 0; padding: 30px; }
+    .container { max-width: 720px; margin: 0 auto; background: #fff; padding: 28px 32px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+    .alert { background: #dcfce7; color: #166534; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 14px; font-weight: 600; }
+    .badge { background: #ecfdf5; color: #0b7a53; border: 1px solid #a7f3d0; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    h1 { margin: 12px 0 8px; font-size: 24px; }
+    .info { background: #f8fafc; padding: 16px; border-radius: 10px; border: 1px solid #e2e8f0; font-size: 14px; line-height: 1.8; }
+    .btn { display: inline-block; margin-top: 18px; background: #0b7a53; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    {% for message in messages %}
+      <div class="alert">{{ message }}</div>
+    {% endfor %}
+
+    <span class="badge">N° Dossier : {{ patient.numero_dossier }}</span>
+    <span class="badge">Code QR : {{ patient.code_qr }}</span>
+    <h1>{{ patient.prenom }} {{ patient.nom }}</h1>
+
+    <div class="info">
+      <strong>Date de naissance :</strong> {{ patient.date_naissance }}<br>
+      <strong>Sexe :</strong> {{ patient.get_sexe_display }}<br>
+      <strong>Téléphone :</strong> {{ patient.telephone }}<br>
+      <strong>Contact d'urgence :</strong> {{ patient.numero_contact|default:"Non renseigné" }}<br>
+      <strong>Adresse :</strong> {{ patient.adresse|default:"Non renseignée" }}
+    </div>
+
+    <a href="{% url 'creer_patient' %}" class="btn">+ Créer un autre patient</a>
+  </div>
+</body>
+</html>
