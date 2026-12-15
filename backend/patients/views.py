@@ -1,12 +1,31 @@
-﻿from django.shortcuts import render, redirect, get_object_or_404
+import uuid
+
 from django.contrib import messages
 from django.db.models import Q
+from django.shortcuts import render, redirect, get_object_or_404
 
 from accounts.decorators import roles_required
 from accounts.models import User
 
 from .models import Patient
 from .forms import PatientForm, VisiteForm
+
+
+SESSION_DOUBLONS = "patient_doublons_en_attente"
+
+
+def rechercher_doublons(donnees):
+    nom = donnees["nom"].strip()
+    prenom = donnees["prenom"].strip()
+    date_naissance = donnees["date_naissance"]
+    telephone = donnees["telephone"].strip()
+
+    return Patient.objects.filter(
+        nom__iexact=nom,
+        prenom__iexact=prenom,
+        date_naissance=date_naissance,
+        telephone=telephone,
+    ).order_by("numero_dossier")
 
 
 @roles_required(
@@ -35,48 +54,154 @@ def rechercher_patients(request):
 
 @roles_required(User.Role.ACCUEIL)
 def creer_patient(request):
-    doublon_existant = None
+    pending = request.session.get(SESSION_DOUBLONS)
 
     if request.method == "POST":
+        if request.POST.get("confirmer_creation") == "1":
+            if not pending:
+                messages.error(
+                    request,
+                    "La confirmation a expiré. Veuillez recommencer."
+                )
+                return redirect("creer_patient")
+
+            form = PatientForm(pending["donnees"])
+
+            if not form.is_valid():
+                request.session.pop(SESSION_DOUBLONS, None)
+                messages.error(
+                    request,
+                    "Les informations du formulaire ne sont plus valides."
+                )
+                return redirect("creer_patient")
+
+            candidats = list(rechercher_doublons(form.cleaned_data))
+            identifiants_actuels = sorted(
+                str(patient.id_patient) for patient in candidats
+            )
+            identifiants_attendus = sorted(pending["candidats"])
+            consultes = set(pending["consultes"])
+
+            if (
+                identifiants_actuels != identifiants_attendus
+                or not set(identifiants_attendus).issubset(consultes)
+            ):
+                if not identifiants_actuels:
+                    request.session.pop(SESSION_DOUBLONS, None)
+                    messages.info(
+                        request,
+                        "Les dossiers candidats ne sont plus disponibles. "
+                        "V?rifiez ? nouveau les informations avant de cr?er le dossier."
+                    )
+                    return render(request, "patients/creer_patient.html", {
+                        "form": form,
+                        "doublons": [],
+                        "doublons_consultes": [],
+                        "confirmation_autorisee": False,
+                    })
+
+                pending["candidats"] = identifiants_actuels
+                pending["consultes"] = []
+                pending["jeton"] = str(uuid.uuid4())
+                request.session[SESSION_DOUBLONS] = pending
+                request.session.modified = True
+
+                return render(request, "patients/creer_patient.html", {
+                    "form": form,
+                    "doublons": candidats,
+                    "doublons_consultes": [],
+                    "confirmation_autorisee": False,
+                    "jeton_verification": pending["jeton"],
+                })
+
+            patient = form.save()
+            request.session.pop(SESSION_DOUBLONS, None)
+
+            messages.success(
+                request,
+                f"Dossier créé avec succès ! "
+                f"Numéro attribué : {patient.numero_dossier}"
+            )
+            return redirect(
+                "detail_patient",
+                id_patient=patient.id_patient,
+            )
+
         form = PatientForm(request.POST)
-        forcer_creation = request.POST.get("forcer_creation") == "1"
 
         if form.is_valid():
-            nom = form.cleaned_data["nom"].strip()
-            date_naissance = form.cleaned_data["date_naissance"]
-            telephone = form.cleaned_data["telephone"].strip()
+            candidats = list(rechercher_doublons(form.cleaned_data))
 
-            if not forcer_creation:
-                doublon_existant = Patient.objects.filter(
-                    nom__iexact=nom,
-                    date_naissance=date_naissance,
-                    telephone=telephone,
-                ).first()
+            if candidats:
+                donnees = form.cleaned_data.copy()
+                donnees["date_naissance"] = (
+                    donnees["date_naissance"].isoformat()
+                )
 
-            if doublon_existant:
-                messages.warning(
-                    request,
-                    f"Doublon détecté (RG02) : "
-                    f"{doublon_existant.prenom} {doublon_existant.nom} "
-                    f"({doublon_existant.numero_dossier}) existe déjà."
-                )
-            else:
-                patient = form.save()
-                messages.success(
-                    request,
-                    f"Dossier créé avec succès ! "
-                    f"Numéro attribué : {patient.numero_dossier}"
-                )
-                return redirect(
-                    "detail_patient",
-                    id_patient=patient.id_patient,
-                )
+                pending = {
+                    "donnees": donnees,
+                    "candidats": [
+                        str(patient.id_patient) for patient in candidats
+                    ],
+                    "consultes": [],
+                    "jeton": str(uuid.uuid4()),
+                }
+
+                request.session[SESSION_DOUBLONS] = pending
+                request.session.modified = True
+
+                form = PatientForm(initial=donnees)
+
+                return render(request, "patients/creer_patient.html", {
+                    "form": form,
+                    "doublons": candidats,
+                    "doublons_consultes": [],
+                    "confirmation_autorisee": False,
+                    "jeton_verification": pending["jeton"],
+                })
+
+            patient = form.save()
+            request.session.pop(SESSION_DOUBLONS, None)
+
+            messages.success(
+                request,
+                f"Dossier créé avec succès ! "
+                f"Numéro attribué : {patient.numero_dossier}"
+            )
+            return redirect(
+                "detail_patient",
+                id_patient=patient.id_patient,
+            )
+
+    elif pending:
+        donnees = pending["donnees"]
+        form = PatientForm(initial=donnees)
+
+        candidats = Patient.objects.filter(
+            id_patient__in=pending["candidats"]
+        ).order_by("numero_dossier")
+
+        consultes = set(pending["consultes"])
+
+        return render(request, "patients/creer_patient.html", {
+            "form": form,
+            "doublons": candidats,
+            "doublons_consultes": consultes,
+            "confirmation_autorisee": (
+                bool(candidats)
+                and set(pending["candidats"]).issubset(consultes)
+            ),
+            "jeton_verification": pending["jeton"],
+        })
+
     else:
         form = PatientForm()
 
     return render(request, "patients/creer_patient.html", {
         "form": form,
-        "doublon_existant": doublon_existant,
+        "doublons": [],
+        "doublons_consultes": [],
+        "confirmation_autorisee": False,
     })
 
 
@@ -87,11 +212,29 @@ def creer_patient(request):
 )
 def detail_patient(request, id_patient):
     patient = get_object_or_404(Patient, id_patient=id_patient)
+
+    pending = request.session.get(SESSION_DOUBLONS)
+    jeton = request.GET.get("verification_doublon")
+
+    if (
+        pending
+        and jeton == pending.get("jeton")
+        and str(patient.id_patient) in pending["candidats"]
+    ):
+        consultes = set(pending["consultes"])
+        consultes.add(str(patient.id_patient))
+        pending["consultes"] = list(consultes)
+        request.session[SESSION_DOUBLONS] = pending
+        request.session.modified = True
+
     visites = patient.visites.all().order_by("-date_arrivee")
 
     return render(request, "patients/detail_patient.html", {
         "patient": patient,
         "visites": visites,
+        "retour_verification_doublon": bool(
+            pending and jeton == pending.get("jeton")
+        ),
     })
 
 

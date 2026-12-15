@@ -21,7 +21,11 @@
 <body>
   <div class="container">
     <div class="top">
-      <a href="{% url 'rechercher_patients' %}" class="btn-sec">← Recherche patient</a>
+      {% if retour_verification_doublon %}
+        <a href="{% url 'creer_patient' %}" class="btn-sec">Retour ? la v?rification des doublons</a>
+      {% else %}
+        <a href="{% url 'rechercher_patients' %}" class="btn-sec">Recherche patient</a>
+      {% endif %}
       <a href="{% url 'enregistrer_visite' patient.id_patient %}" class="btn">+ Enregistrer une visite</a>
     </div>
 

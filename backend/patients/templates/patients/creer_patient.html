@@ -1,15 +1,16 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>SiraSanté — Nouveau Patient (US06)</title>
+  <title>SiraSanté — Nouveau patient (US05)</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #f4f7f6; color: #1e293b; margin: 0; padding: 30px; }
-    .container { max-width: 650px; margin: 0 auto; background: #fff; padding: 28px 32px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+    .container { max-width: 760px; margin: 0 auto; background: #fff; padding: 28px 32px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
     .brand { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .brand-left { display: flex; align-items: center; gap: 10px; }
     .logo { width: 34px; height: 34px; background: #0b7a53; color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; }
     h1 { font-size: 21px; margin: 0 0 6px; }
+    h2 { font-size: 17px; margin-top: 0; }
     p.sub { color: #64748b; font-size: 13px; margin: 0 0 20px; }
     .field { margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
@@ -18,7 +19,15 @@
     .btn-warn { background: #c2410c; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
     .btn-link { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-block; }
     .alert-doublon { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; padding: 16px; border-radius: 10px; margin-bottom: 18px; font-size: 14px; }
-    .alert-actions { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
+    .candidate { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin: 12px 0; background: #fff; }
+    .candidate p { margin: 5px 0; font-size: 13px; }
+    .status { color: #166534; font-weight: 700; font-size: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    .form-actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+    .form-actions .btn { flex: 1; }
+    .cancel { color: #475569; text-decoration: none; font-size: 13px; }
+    .error { color: #b91c1c; font-size: 13px; }
+    .field-error { color: #b91c1c; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -32,36 +41,72 @@
     </div>
 
     <h1>Enregistrer un nouveau patient</h1>
-    <p class="sub">Détection automatique des doublons (RG02) avant création du dossier.</p>
+    <p class="sub">Détection des dossiers similaires avant toute création (RG02).</p>
 
-    {% if doublon_existant %}
-      <div class="alert-doublon">
-        <strong>⚠️ Doublon potentiel détecté (RG02) !</strong><br>
-        Un dossier similaire existe déjà pour <strong>{{ doublon_existant.prenom }} {{ doublon_existant.nom }}</strong> ({{ doublon_existant.numero_dossier }} · Tél : {{ doublon_existant.telephone }}).
-
-        <div class="alert-actions">
-          <a href="{% url 'detail_patient' doublon_existant.id_patient %}" class="btn-link">Consulter le dossier existant</a>
-          <form method="post" style="margin:0;">
-            {% csrf_token %}
-            {% for field in form %}{{ field.as_hidden }}{% endfor %}
-            <input type="hidden" name="forcer_creation" value="1">
-            <button type="submit" class="btn-warn">Créer quand même</button>
-          </form>
-        </div>
-      </div>
+    {% if messages %}
+      {% for message in messages %}
+        <p class="error">{{ message }}</p>
+      {% endfor %}
     {% endif %}
 
-    <form method="post">
-      {% csrf_token %}
-      {% for field in form %}
-        <div class="field">
-          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-          {{ field }}
-          {% if field.errors %}<small style="color:#b91c1c;">{{ field.errors.0 }}</small>{% endif %}
-        </div>
-      {% endfor %}
-      <button type="submit" class="btn">Enregistrer le dossier patient</button>
-    </form>
+    {% if doublons %}
+      <section class="alert-doublon">
+        <h2>⚠️ {{ doublons|length }} dossier(s) potentiellement similaire(s)</h2>
+        <p>Consultez chaque dossier avant de confirmer la création. Aucun dossier existant ne sera fusionné ou supprimé.</p>
+
+        {% for candidat in doublons %}
+          <article class="candidate">
+            <strong>{{ candidat.prenom }} {{ candidat.nom }}</strong>
+            <p>N° dossier : {{ candidat.numero_dossier }}</p>
+            <p>Date de naissance : {{ candidat.date_naissance|date:"d/m/Y" }}</p>
+            <p>Téléphone : {{ candidat.telephone }}</p>
+
+            {% if candidat.id_patient|stringformat:"s" in doublons_consultes %}
+              <p class="status">✓ Dossier consulté</p>
+            {% else %}
+              <p>Consultation requise</p>
+            {% endif %}
+
+            <div class="actions">
+              <a
+                class="btn-link"
+                href="{% url 'detail_patient' candidat.id_patient %}?verification_doublon={{ jeton_verification }}"
+              >Consulter le dossier</a>
+            </div>
+          </article>
+        {% endfor %}
+
+        {% if confirmation_autorisee %}
+          <p class="status">Tous les dossiers candidats ont été consultés.</p>
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="confirmer_creation" value="1">
+            <button type="submit" class="btn-warn">Confirmer la création : patient différent</button>
+          </form>
+        {% else %}
+          <p>La confirmation sera disponible après consultation de tous les dossiers candidats.</p>
+        {% endif %}
+
+        <p><a class="cancel" href="{% url 'rechercher_patients' %}">Abandonner la création</a></p>
+      </section>
+    {% else %}
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}
+              <small class="field-error">{{ error }}</small>
+            {% endfor %}
+          </div>
+        {% endfor %}
+        {% if form.non_field_errors %}
+          <p class="error">{{ form.non_field_errors }}</p>
+        {% endif %}
+        <button type="submit" class="btn">Vérifier et enregistrer le dossier</button>
+      </form>
+    {% endif %}
   </div>
 </body>
 </html>
