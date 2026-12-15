@@ -1,4 +1,8 @@
 import uuid
+import base64
+from io import BytesIO
+
+import qrcode
 
 from django.contrib import messages
 from django.db.models import Q
@@ -44,7 +48,7 @@ def rechercher_patients(request):
             | Q(numero_dossier__icontains=query)
         ).order_by("-date_creation")
     else:
-        patients = Patient.objects.all().order_by("-date_creation")[:20]
+        patients = Patient.objects.none()
 
     return render(request, "patients/rechercher_patients.html", {
         "patients": patients,
@@ -229,12 +233,27 @@ def detail_patient(request, id_patient):
 
     visites = patient.visites.all().order_by("-date_arrivee")
 
+    # Le QR code contient uniquement l'URL de la fiche patient.
+    url_fiche = request.build_absolute_uri(request.path)
+    image_qr = qrcode.make(url_fiche)
+    buffer = BytesIO()
+    image_qr.save(buffer, format="PNG")
+    qr_code_data = (
+        "data:image/png;base64,"
+        + base64.b64encode(buffer.getvalue()).decode("ascii")
+    )
+
+    retour_verification = bool(
+        pending
+        and jeton == pending.get("jeton")
+        and str(patient.id_patient) in pending.get("candidats", [])
+    )
+
     return render(request, "patients/detail_patient.html", {
         "patient": patient,
         "visites": visites,
-        "retour_verification_doublon": bool(
-            pending and jeton == pending.get("jeton")
-        ),
+        "qr_code_data": qr_code_data,
+        "retour_verification_doublon": retour_verification,
     })
 
 

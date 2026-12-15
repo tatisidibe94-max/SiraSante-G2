@@ -26,6 +26,11 @@
     .form-actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
     .form-actions .btn { flex: 1; }
     .cancel { color: #475569; text-decoration: none; font-size: 13px; }
+    .message { padding: 12px; border-radius: 8px; font-size: 13px; margin: 10px 0; }
+    .message.success { background: #dcfce7; color: #166534; }
+    .message.error { background: #fee2e2; color: #b91c1c; }
+    .message.info { background: #dbeafe; color: #1d4ed8; }
+    .message.warning { background: #fff7ed; color: #9a3412; }
     .error { color: #b91c1c; font-size: 13px; }
     .field-error { color: #b91c1c; font-size: 12px; }
   </style>
@@ -45,7 +50,7 @@
 
     {% if messages %}
       {% for message in messages %}
-        <p class="error">{{ message }}</p>
+        <p class="message {{ message.tags }}">{{ message }}</p>
       {% endfor %}
     {% endif %}
 

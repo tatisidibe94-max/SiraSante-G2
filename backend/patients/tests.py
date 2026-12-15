@@ -270,3 +270,222 @@ class PatientDuplicateTests(TestCase):
             [],
         )
         self.assertEqual(Patient.objects.count(), 1)
+from django.db.models.deletion import ProtectedError
+from .models import Visite
+
+class PatientVisitTests(TestCase):
+    def setUp(self):
+        self.agent = User.objects.create_user(
+            username="agent_visites",
+            password="TestPass123!",
+            role=User.Role.ACCUEIL,
+        )
+        self.patient = Patient.objects.create(
+            nom="Diallo",
+            prenom="Aminata",
+            date_naissance=date(1998, 5, 12),
+            sexe="F",
+            telephone="76123456",
+        )
+        self.url = reverse(
+            "enregistrer_visite",
+            kwargs={"id_patient": self.patient.id_patient},
+        )
+        self.client.force_login(self.agent)
+
+    def donnees_visite(self, **modifications):
+        donnees = {
+            "service": "CURATIVE",
+            "assurance": "Aucune",
+            "motif_urgence": "",
+        }
+        donnees.update(modifications)
+        return donnees
+
+    def test_visite_normale_enregistree_avec_patient_et_agent(self):
+        response = self.client.post(
+            self.url,
+            self.donnees_visite(),
+        )
+
+        self.assertRedirects(
+            response,
+            reverse(
+                "detail_patient",
+                kwargs={"id_patient": self.patient.id_patient},
+            ),
+        )
+        visite = Visite.objects.get()
+
+        self.assertEqual(visite.patient, self.patient)
+        self.assertEqual(visite.agent_reception, self.agent)
+        self.assertEqual(visite.service, "CURATIVE")
+        self.assertFalse(visite.urgence)
+
+    def test_visite_urgente_avec_motif_enregistree(self):
+        response = self.client.post(
+            self.url,
+            self.donnees_visite(
+                urgence="on",
+                motif_urgence="Douleurs abdominales intenses",
+            ),
+        )
+
+        self.assertEqual(response.status_code, 302)
+        visite = Visite.objects.get()
+        self.assertTrue(visite.urgence)
+        self.assertEqual(
+            visite.motif_urgence,
+            "Douleurs abdominales intenses",
+        )
+
+    def test_visite_urgente_sans_motif_refusee(self):
+        response = self.client.post(
+            self.url,
+            self.donnees_visite(urgence="on"),
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Visite.objects.count(), 0)
+        self.assertIn(
+            "motif_urgence",
+            response.context["form"].errors,
+        )
+        self.assertContains(
+            response,
+            "Le motif est obligatoire pour une visite en urgence.",
+        )
+
+    def test_visite_sans_service_refusee(self):
+        donnees = self.donnees_visite()
+        donnees.pop("service")
+
+        response = self.client.post(self.url, donnees)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Visite.objects.count(), 0)
+        self.assertIn("service", response.context["form"].errors)
+
+    def test_soignant_ne_peut_pas_enregistrer_une_visite(self):
+        soignant = User.objects.create_user(
+            username="soignant_visites",
+            password="TestPass123!",
+            role=User.Role.SOIGNANT,
+        )
+        self.client.force_login(soignant)
+
+        response = self.client.post(
+            self.url,
+            self.donnees_visite(),
+        )
+
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(Visite.objects.count(), 0)
+
+    def test_patient_avec_visite_ne_peut_pas_etre_supprime(self):
+        Visite.objects.create(
+            patient=self.patient,
+            agent_reception=self.agent,
+            service="CURATIVE",
+        )
+
+        with self.assertRaises(ProtectedError):
+            self.patient.delete()
+
+        self.assertTrue(Patient.objects.filter(
+            id_patient=self.patient.id_patient
+        ).exists())
+
+class PatientDetailInterfaceTests(TestCase):
+    def setUp(self):
+        self.patient = Patient.objects.create(
+            nom="Diallo",
+            prenom="Aminata",
+            date_naissance=date(1998, 5, 12),
+            sexe="F",
+            telephone="76123456",
+        )
+        self.url = reverse(
+            "detail_patient",
+            kwargs={"id_patient": self.patient.id_patient},
+        )
+
+    def connecter(self, role):
+        user = User.objects.create_user(
+            username=role.lower(),
+            password="TestPass123!",
+            role=role,
+        )
+        self.client.force_login(user)
+
+    def test_qr_code_est_genere_et_affiche(self):
+        import base64
+        from io import BytesIO
+        from PIL import Image
+
+        self.connecter(User.Role.ACCUEIL)
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        qr_data = response.context["qr_code_data"]
+        self.assertTrue(qr_data.startswith("data:image/png;base64,"))
+
+        image_bytes = base64.b64decode(qr_data.split(",", 1)[1])
+        image = Image.open(BytesIO(image_bytes))
+        self.assertEqual(image.format, "PNG")
+        self.assertContains(response, 'alt="QR code du dossier patient"')
+
+    def test_agent_accueil_voit_bouton_enregistrement_visite(self):
+        self.connecter(User.Role.ACCUEIL)
+
+        response = self.client.get(self.url)
+
+        self.assertContains(response, "Enregistrer une visite")
+
+    def test_soignant_ne_voit_pas_bouton_enregistrement_visite(self):
+        self.connecter(User.Role.SOIGNANT)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, "Enregistrer une visite")
+
+class PatientSearchInterfaceTests(TestCase):
+    def setUp(self):
+        self.accueil = User.objects.create_user(
+            username="accueil_recherche",
+            password="TestPassword123!",
+            role=User.Role.ACCUEIL,
+        )
+        self.soignant = User.objects.create_user(
+            username="soignant_recherche",
+            password="TestPassword123!",
+            role=User.Role.SOIGNANT,
+        )
+        self.patient = Patient.objects.create(
+            nom="Traore",
+            prenom="Aminata",
+            date_naissance=date(1998, 5, 12),
+            sexe="F",
+            telephone="76000001",
+        )
+
+    def test_recherche_vide_ne_liste_aucun_patient(self):
+        self.client.force_login(self.soignant)
+        response = self.client.get(reverse("rechercher_patients"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, self.patient.numero_dossier)
+        self.assertContains(response, "Saisissez un nom")
+
+    def test_bouton_creation_visible_pour_accueil(self):
+        self.client.force_login(self.accueil)
+        response = self.client.get(reverse("rechercher_patients"))
+
+        self.assertContains(response, "Nouveau patient")
+
+    def test_bouton_creation_absent_pour_soignant(self):
+        self.client.force_login(self.soignant)
+        response = self.client.get(reverse("rechercher_patients"))
+
+        self.assertNotContains(response, "Nouveau patient")

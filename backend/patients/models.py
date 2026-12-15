@@ -43,7 +43,7 @@ class Visite(models.Model):
     ]
 
     id_visite = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    patient = models.ForeignKey(Patient, on_delete=models.CASCADE, related_name='visites')
+    patient = models.ForeignKey(Patient, on_delete=models.PROTECT, related_name='visites')
     agent_reception = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,

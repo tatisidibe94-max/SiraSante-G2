@@ -26,7 +26,9 @@
       {% else %}
         <a href="{% url 'rechercher_patients' %}" class="btn-sec">Recherche patient</a>
       {% endif %}
-      <a href="{% url 'enregistrer_visite' patient.id_patient %}" class="btn">+ Enregistrer une visite</a>
+      {% if user.is_authenticated and user.role == "ACCUEIL" %}
+        <a href="{% url 'enregistrer_visite' patient.id_patient %}" class="btn">+ Enregistrer une visite</a>
+      {% endif %}
     </div>
 
     {% for message in messages %}
@@ -34,7 +36,11 @@
     {% endfor %}
 
     <span class="badge">N° Dossier : {{ patient.numero_dossier }}</span>
-    <span class="badge">Code QR : {{ patient.code_qr }}</span>
+    <div style="margin: 16px 0; text-align: center;">
+      <img src="{{ qr_code_data }}" alt="QR code du dossier patient"
+           width="160" height="160">
+      <p style="font-size: 12px; color: #64748b;">Scanner pour acc?der ? la fiche patient</p>
+    </div>
     <h1>{{ patient.prenom }} {{ patient.nom }}</h1>
 
     <div class="info">
@@ -43,7 +49,7 @@
       <strong>Adresse :</strong> {{ patient.adresse|default:"Non renseignée" }}
     </div>
 
-    <h2 style="font-size: 17px; margin-bottom: 8px;">Historique des visites (US07)</h2>
+    <h2 style="font-size: 17px; margin-bottom: 8px;">Historique des visites</h2>
     {% if visites %}
       <table>
         <thead>
