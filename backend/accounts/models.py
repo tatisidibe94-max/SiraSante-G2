@@ -7,6 +7,9 @@ class User(AbstractUser):
         ACCUEIL = "ACCUEIL", "Agent d'accueil"
         CAISSIER = "CAISSIER", "Caissier"
         MEDECIN_CHEF = "MEDECIN_CHEF", "Médecin-chef"
+        SOIGNANT = "SOIGNANT", "Soignant"
+        RESPONSABLE_RAPPORTS = "RESPONSABLE_RAPPORTS", "Responsable des rapports"
+        PHARMACIEN = "PHARMACIEN", "Agent de pharmacie"
 
     role = models.CharField(
         max_length=20,
