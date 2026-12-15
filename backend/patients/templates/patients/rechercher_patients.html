@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>SiraSanté — Recherche Patient (US05)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f7f6; color: #1e293b; margin: 0; padding: 30px; }
+    .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 28px 32px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 34px; height: 34px; background: #0b7a53; color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; }
+    .search-bar { display: flex; gap: 10px; margin-bottom: 20px; }
+    input[type="text"] { flex: 1; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .btn { background: #0b7a53; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; }
+    .btn-sec { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 11px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 12px; color: #64748b; text-transform: uppercase; padding: 10px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+    td { padding: 12px 10px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .empty { background: #fef2f2; color: #b91c1c; padding: 14px; border-radius: 8px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">+</div>
+        <div><strong>SiraSanté</strong> · Recherche Patient</div>
+      </div>
+      <a href="{% url 'creer_patient' %}" class="btn">+ Nouveau patient</a>
+    </div>
+
+    <form method="get" class="search-bar">
+      <input type="text" name="q" value="{{ query }}" placeholder="Nom, prénom, téléphone ou N° de dossier (ex: 76 12 34 56)...">
+      <button type="submit" class="btn">Rechercher</button>
+      {% if query %}<a href="{% url 'rechercher_patients' %}" class="btn-sec">Réinitialiser</a>{% endif %}
+    </form>
+
+    {% if patients %}
+      <table>
+        <thead>
+          <tr>
+            <th>N° Dossier</th>
+            <th>Nom & Prénom</th>
+            <th>Sexe</th>
+            <th>Téléphone</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in patients %}
+            <tr>
+              <td><strong>{{ p.numero_dossier }}</strong></td>
+              <td>{{ p.prenom }} {{ p.nom }}</td>
+              <td>{{ p.get_sexe_display }}</td>
+              <td>{{ p.telephone }}</td>
+              <td><a href="{% url 'detail_patient' p.id_patient %}" class="btn-sec" style="padding:5px 10px; font-size:12px;">Ouvrir dossier</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">
+        Aucun dossier ne correspond à la recherche « <strong>{{ query }}</strong> ». Vous pouvez créer un nouveau patient.
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
