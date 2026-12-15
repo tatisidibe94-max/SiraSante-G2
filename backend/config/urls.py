@@ -7,4 +7,5 @@ urlpatterns = [
     path("connexion/", views.login_view, name="login"),
     path("deconnexion/", views.logout_view, name="logout"),
     path("comptes/nouveau/", views.create_account, name="create_account"),
+    path("dossier-medical/demo/", views.medical_demo, name="medical_demo"),
 ]
