@@ -35,3 +35,46 @@ class M1AuthenticationTests(TestCase):
             "password": "TestPass123!"
         })
         self.assertNotEqual(response.status_code, 302)
+class M1AccountCreationTests(TestCase):
+    def setUp(self):
+        self.admin = User.objects.create_superuser(
+            username="administrateur",
+            password="AdminPass123!",
+            role=User.Role.MEDECIN_CHEF
+        )
+    def test_admin_can_create_personnel_account(self):
+        self.client.force_login(self.admin)
+        response = self.client.post(reverse("create_account"), {
+            "first_name": "Aminata",
+            "last_name": "Diallo",
+            "username": "aminata",
+            "role": User.Role.ACCUEIL,
+            "password1": "PersonnelPass123!",
+            "password2": "PersonnelPass123!",
+        })
+        self.assertEqual(response.status_code, 302)
+        user = User.objects.get(username="aminata")
+        self.assertEqual(user.first_name, "Aminata")
+        self.assertEqual(user.role, User.Role.ACCUEIL)
+        self.assertTrue(user.check_password("PersonnelPass123!"))
+    def test_duplicate_username_is_rejected(self):
+        self.client.force_login(self.admin)
+        response = self.client.post(reverse("create_account"), {
+            "first_name": "Autre",
+            "last_name": "Personne",
+            "username": "administrateur",
+            "role": User.Role.CAISSIER,
+            "password1": "PersonnelPass123!",
+            "password2": "PersonnelPass123!",
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(User.objects.filter(username="administrateur").count(), 1)
+    def test_non_admin_cannot_create_personnel_account(self):
+        user = User.objects.create_user(
+            username="agent",
+            password="AgentPass123!",
+            role=User.Role.ACCUEIL
+        )
+        self.client.force_login(user)
+        response = self.client.get(reverse("create_account"))
+        self.assertEqual(response.status_code, 403)

@@ -2,8 +2,9 @@ from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
+from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect, render
-from .forms import LoginForm
+from .forms import LoginForm, PersonnelCreationForm
 class SiraLoginView(LoginView):
     template_name = "accounts/login.html"
     authentication_form = LoginForm
@@ -24,3 +25,23 @@ def logout_view(request):
 @login_required
 def home(request):
     return render(request, "accounts/home.html")
+@login_required
+def create_account(request):
+    if not request.user.is_superuser:
+        raise PermissionDenied
+    if request.method == "POST":
+        form = PersonnelCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                "Le compte du personnel a été créé avec succès."
+            )
+            return redirect("create_account")
+    else:
+        form = PersonnelCreationForm()
+    return render(
+        request,
+        "accounts/create_account.html",
+        {"form": form}
+    )
