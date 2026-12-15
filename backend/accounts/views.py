@@ -5,6 +5,8 @@ from django.contrib.auth.views import LoginView
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect, render
 from .forms import LoginForm, PersonnelCreationForm
+from .decorators import roles_required
+from .models import User
 class SiraLoginView(LoginView):
     template_name = "accounts/login.html"
     authentication_form = LoginForm
@@ -45,3 +47,6 @@ def create_account(request):
         "accounts/create_account.html",
         {"form": form}
     )
+@roles_required(User.Role.MEDECIN_CHEF)
+def medical_demo(request):
+    return render(request, "accounts/medical_demo.html")

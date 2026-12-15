@@ -78,3 +78,46 @@ class M1AccountCreationTests(TestCase):
         self.client.force_login(user)
         response = self.client.get(reverse("create_account"))
         self.assertEqual(response.status_code, 403)
+class M1RoleAuthorizationTests(TestCase):
+    def setUp(self):
+        self.admin = User.objects.create_superuser(
+            username="admin_roles",
+            password="AdminPass123!",
+            role=User.Role.MEDECIN_CHEF
+        )
+        self.doctor = User.objects.create_user(
+            username="medecin_roles",
+            password="DoctorPass123!",
+            role=User.Role.MEDECIN_CHEF
+        )
+        self.cashier = User.objects.create_user(
+            username="caissier_roles",
+            password="CashierPass123!",
+            role=User.Role.CAISSIER
+        )
+        self.reception = User.objects.create_user(
+            username="accueil_roles",
+            password="AccueilPass123!",
+            role=User.Role.ACCUEIL
+        )
+    def test_doctor_can_open_medical_page(self):
+        self.client.force_login(self.doctor)
+        response = self.client.get(reverse("medical_demo"))
+        self.assertEqual(response.status_code, 200)
+    def test_cashier_cannot_open_medical_page(self):
+        self.client.force_login(self.cashier)
+        response = self.client.get(reverse("medical_demo"))
+        self.assertEqual(response.status_code, 403)
+    def test_reception_cannot_open_medical_page(self):
+        self.client.force_login(self.reception)
+        response = self.client.get(reverse("medical_demo"))
+        self.assertEqual(response.status_code, 403)
+    def test_admin_can_access_role_editing_form(self):
+        self.client.force_login(self.admin)
+        url = reverse(
+            "admin:accounts_user_change",
+            args=[self.reception.pk]
+        )
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Rôle")
