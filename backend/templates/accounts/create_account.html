@@ -1,9 +1,12 @@
 {% extends "base.html" %}
+{% block title %}Créer un compte{% endblock %}
 {% block content %}
+<section class="panel">
 <h1>Créer un compte du personnel</h1>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Créer le compte</button>
+    <button class="primary" type="submit">Créer le compte</button>
 </form>
+</section>
 {% endblock %}

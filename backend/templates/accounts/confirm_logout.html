@@ -1,9 +1,14 @@
 {% extends "base.html" %}
+{% block title %}Déconnexion{% endblock %}
 {% block content %}
-<h1>Déconnexion</h1>
-<form method="post">
-    {% csrf_token %}
-    <p>Voulez-vous vous déconnecter ?</p>
-    <button type="submit">Confirmer la déconnexion</button>
-</form>
+  <section class="dialog">
+    <svg aria-hidden="true"><use href="#exit"/></svg>
+    <h1>Se déconnecter ?</h1>
+    <p>La session de {{ user.username }} sera fermée sur cet appareil.</p>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button class="primary" type="submit">Confirmer la déconnexion</button>
+    </form>
+    <a class="cancel" href="{% url 'home' %}">Annuler</a>
+  </section>
 {% endblock %}

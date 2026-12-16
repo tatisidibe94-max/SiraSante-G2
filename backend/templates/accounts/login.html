@@ -1,10 +1,33 @@
 {% extends "base.html" %}
+{% block title %}Connexion{% endblock %}
+
 {% block content %}
-<h1>Connexion</h1>
-<p>Connectez-vous avec votre identifiant et votre mot de passe.</p>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Se connecter</button>
-</form>
+  {% if user.is_authenticated %}
+    <h1>Session déjà ouverte</h1>
+    <p>Vous êtes connecté avec le compte {{ user.username }}.</p>
+    <a href="{% url 'home' %}">Revenir à l’accueil →</a>
+  {% else %}
+    <h1>Connexion</h1>
+    <p>Bienvenue dans votre espace de santé.</p>
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <label for="identifiant">Identifiant</label>
+      <input id="identifiant" name="username" autocomplete="username" required
+             value="{{ form.username.value|default_if_none:'' }}" placeholder="Saisissez votre identifiant">
+      {{ form.username.errors }}
+      <label for="mot-de-passe">Mot de passe</label>
+      <div class="password-field">
+        <input id="mot-de-passe" name="password" type="password" required
+               autocomplete="current-password" placeholder="Saisissez votre mot de passe">
+        <button id="visibilite" class="eye-button" type="button" hidden
+                aria-label="Afficher le mot de passe" aria-controls="mot-de-passe">
+          <span class="eye" aria-hidden="true"></span>
+        </button>
+      </div>
+      {{ form.password.errors }}
+      <button class="primary" type="submit">Se connecter</button>
+    </form>
+    <p class="reserved"><span class="lock" aria-hidden="true"></span>Accès réservé au personnel autorisé.</p>
+  {% endif %}
 {% endblock %}
