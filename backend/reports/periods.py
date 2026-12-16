@@ -18,3 +18,29 @@ def get_selected_period(request):
         return None, None
 
     return date_debut, date_fin
+
+
+def get_selected_month(request):
+    today = timezone.localdate()
+
+    mois_param = request.GET.get("mois")
+    annee_param = request.GET.get("annee")
+
+    if not mois_param and not annee_param:
+        mois = today.month
+        annee = today.year
+    else:
+        try:
+            mois = int(mois_param)
+            annee = int(annee_param)
+        except (TypeError, ValueError):
+            return None, None
+
+    if not 1 <= mois <= 12 or not 1900 <= annee <= 9999:
+        return None, None
+
+    date_debut = today.replace(year=annee, month=mois, day=1)
+    dernier_jour = calendar.monthrange(annee, mois)[1]
+    date_fin = date_debut.replace(day=dernier_jour)
+
+    return date_debut, date_fin
