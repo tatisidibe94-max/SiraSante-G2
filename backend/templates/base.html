@@ -40,14 +40,14 @@
         {% elif user.role == "CAISSIER" %}
           <span><svg aria-hidden="true"><use href="#cash"/></svg>Caisse <small>À venir</small></span>
         {% elif user.role == "MEDECIN_CHEF" %}
-          {% url 'medical_demo' as demo %}
-          {% if demo %}
-            <a href="{{ demo }}" {% if route == 'medical_demo' %}aria-current="page"{% endif %}>
-              <svg aria-hidden="true"><use href="#folder"/></svg>Dossiers patients (démo)
-            </a>
-          {% else %}
-            <span>Dossiers patients · À venir</span>
-          {% endif %}
+          <a href="{% url 'medical_demo' %}" {% if route == 'medical_demo' %}aria-current="page"{% endif %}>
+            <svg aria-hidden="true"><use href="#folder"/></svg>Zone médicale (démo)
+          </a>
+        {% endif %}
+        {% if user.is_superuser %}
+          <a href="{% url 'create_account' %}" {% if route == 'create_account' %}aria-current="page"{% endif %}>
+            <svg aria-hidden="true"><use href="#people"/></svg>Créer un compte du personnel
+          </a>
         {% endif %}
         <a class="logout" href="{% url 'logout' %}" {% if route == 'logout' %}aria-current="page"{% endif %}>
           <svg aria-hidden="true"><use href="#exit"/></svg>Se déconnecter

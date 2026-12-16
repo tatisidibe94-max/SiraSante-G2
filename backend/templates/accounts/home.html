@@ -24,12 +24,10 @@
     {% elif user.role == "CAISSIER" %}
       <article><svg aria-hidden="true"><use href="#cash"/></svg><h3>Caisse</h3><p>À venir</p></article>
     {% elif user.role == "MEDECIN_CHEF" %}
-      {% url 'medical_demo' as demo %}
-      {% if demo %}
-        <a href="{{ demo }}"><svg aria-hidden="true"><use href="#folder"/></svg><h3>Dossiers patients</h3><p>Ouvrir la démonstration →</p></a>
-      {% else %}
-        <article><h3>Dossiers patients</h3><p>À venir</p></article>
-      {% endif %}
+      <a href="{% url 'medical_demo' %}"><svg aria-hidden="true"><use href="#folder"/></svg><h3>Zone médicale</h3><p>Ouvrir la démonstration →</p></a>
+    {% endif %}
+    {% if user.is_superuser %}
+      <a href="{% url 'create_account' %}"><svg aria-hidden="true"><use href="#people"/></svg><h3>Personnel</h3><p>Créer un compte du personnel →</p></a>
     {% endif %}
     <a href="{% url 'logout' %}"><svg aria-hidden="true"><use href="#exit"/></svg><h3>Ma session</h3><p>Se déconnecter →</p></a>
   </div>

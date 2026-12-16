@@ -65,7 +65,7 @@
 
 main { overflow-wrap: anywhere; }
 
-.guest main, .dialog {
+.guest main, .dialog, .panel {
   width: min(100%, clamp(350px, 35vw, 430px));
   margin: 0 auto;
   padding: clamp(22px, 2.8vw, 34px);
@@ -94,9 +94,15 @@ label {
   font-weight: 500;
 }
 
-input, button { font: inherit; }
+.panel { width: min(100%, 660px); }
+.panel h1 { margin-bottom: 22px; }
+.panel input, .panel select { margin-bottom: 4px; }
+.helptext, .panel ul { font-size: .92rem; }
+.success { color: #066a4d; text-align: center; }
 
-input {
+input, select, button { font: inherit; }
+
+input, select {
   color: var(--ink);
   background: white;
   width: 100%;
@@ -334,7 +340,7 @@ h3 { margin: 12px 0 6px; font-size: 17px; }
 .cancel { display: block; margin-top: 16px; }
 
 @media (max-width: 760px) {
-  input { font-size: 16px; }
+  input, select { font-size: 16px; }
   .app { display: flex; flex-direction: column; }
   .app main { margin: 20px 16px; }
   .app footer { margin-top: auto; }

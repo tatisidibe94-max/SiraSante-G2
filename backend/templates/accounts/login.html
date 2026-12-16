@@ -26,9 +26,6 @@
         </button>
       </div>
       {{ form.password.errors }}
-      {% if form.non_field_errors and not messages %}
-        <p class="error" role="alert">Identifiant ou mot de passe incorrect.</p>
-      {% endif %}
       <button class="primary" type="submit">Se connecter</button>
     </form>
     <p class="reserved"><span class="lock" aria-hidden="true"></span>Accès réservé au personnel autorisé.</p>

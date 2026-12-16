@@ -1,111 +1,54 @@
-# SiraSanté G2 — M1 — US01 : Connexion
+﻿# SiraSanté G2 — M1 — Connexion du personnel
 
-## 1. Présentation
+Équipe SiraCare · Licence 3 Génie Logiciel · ITMA Bamako
 
-Cette livraison remplace le prototype HTML/CSS/JavaScript initial par une interface intégrée à l'architecture Django de SiraSanté.
+L’interface US01 utilise les vues et formulaires de Django 5.2 du backend M1 (référence 2935af2). Les pages US02 et US03 partagent le menu, l’en-tête et les messages de base.html.
 
-Elle concerne uniquement US01 : Connexion à l'application.
+## Accès
 
-## 2. Technologies utilisées
+| Route Django | Chemin | Condition |
+| --- | --- | --- |
+| login | /connexion/ | Public. Une session ouverte propose un retour à l’accueil. |
+| home | / | Utilisateur connecté |
+| logout | /deconnexion/ | Utilisateur connecté. GET affiche la confirmation et POST ferme la session. |
+| create_account | /comptes/nouveau/ | Superutilisateur uniquement |
+| medical_demo | /dossier-medical/demo/ | Rôle MEDECIN_CHEF uniquement |
 
-- Django Templates : génération des interfaces.
-- HTML5 : structure des pages.
-- CSS3 : présentation graphique et adaptation aux écrans.
-- JavaScript natif : interactions visuelles.
-- Django : authentification, sessions et contrôle des accès côté serveur.
+Le statut de superutilisateur et le rôle métier sont indépendants. Un médecin-chef ordinaire ne peut pas créer de comptes. Les rubriques Réception et Caisse restent des indications sans lien. La zone médicale est une démonstration sans dossiers réels.
 
-## 3. Organisation des fichiers
+## Fonctionnement
 
-```text
-backend/
-├── accounts/
-│   └── static/
-│       └── accounts/
-│           ├── css/
-│           │   └── styles.css
-│           └── js/
-│               └── app.js
-└── templates/
-    ├── base.html
-    └── accounts/
-        ├── login.html
-        ├── home.html
-        └── confirm_logout.html
-```
+- Le formulaire envoie username, password, le jeton CSRF et, le cas échéant, next à SiraLoginView. Django valide les identifiants, gère la session et choisit la redirection. En cas d’échec, le message générique apparaît une seule fois.
+- L’accueil affiche le prénom ou, à défaut, l’identifiant. Les liens suivent les permissions des vues. Une requête anonyme vers une page protégée mène à la connexion. Un utilisateur connecté sans autorisation reçoit une réponse 403.
+- Dans accounts/static/accounts/, css/styles.css gère la présentation. js/app.js commande uniquement la visibilité du mot de passe et le menu mobile (jusqu’à 760 px).
+- La création de compte conserve PersonnelCreationForm, ses erreurs et son message de succès. Les contrôles d’accès restent côté serveur.
 
-## 4. Fonctionnalités
+## Démarrage local sous PowerShell
 
-- Formulaire de connexion avec identifiant et mot de passe.
-- Affichage des erreurs de connexion.
-- Protection CSRF des formulaires.
-- Affichage et masquage du mot de passe.
-- Accueil personnalisé selon l'utilisateur connecté.
-- Navigation adaptée au rôle.
-- Gestion de l'affichage lorsqu'une session est déjà ouverte.
-- Confirmation de déconnexion.
-- Interface adaptée aux ordinateurs et aux appareils mobiles.
-
-## 5. Rôles pris en charge
-
-| Rôle | Rubrique |
-|---|---|
-| Agent d'accueil | Réception |
-| Caissier | Caisse |
-| Médecin-chef | Dossiers patients |
-
-Les fonctionnalités métier non encore développées sont signalées par la mention « À venir ».
-
-## 6. Intégration avec Django
-
-Les templates utilisent les routes Django suivantes :
-
-- `home` : accueil.
-- `login` : connexion.
-- `logout` : déconnexion.
-- `medical_demo` : démonstration de l'accès médical, si disponible.
-
-L'authentification et les autorisations sont gérées côté serveur. JavaScript intervient uniquement dans les interactions visuelles.
-
-## 7. Lancement de l'application
-
-Après intégration du backend Django et installation de ses dépendances, depuis le dossier `backend`, exécuter :
+Depuis la racine du dépôt, avec Python installé et disponible dans le terminal, exécuter les commandes suivantes. Si nécessaire, remplacer python par py ou par le chemin de python.exe.
 
 ```powershell
-python manage.py migrate
-python manage.py runserver
+Set-Location backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py test
+.\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Ouvrir ensuite l'adresse locale indiquée par Django dans le navigateur.
+Ouvrir http://127.0.0.1:8000/connexion/ et arrêter le serveur avec Ctrl+C. Sur une base locale vide, utiliser la commande suivante pour créer un administrateur fictif.
 
-Les comptes de test doivent être créés dans la base de données Django.
+```powershell
+.\.venv\Scripts\python.exe manage.py createsuperuser
+```
 
-## 8. Tests de validation
+Dans /admin/, attribuer le rôle souhaité au compte. Pour vérifier les deux accès avec le même compte, choisir Médecin-chef. Créer ensuite des comptes ordinaires via /comptes/nouveau/. Les données de la base de test Django disparaissent à la fin des tests.
 
-- Vérifier la connexion avec chacun des trois rôles.
-- Vérifier le refus des identifiants incorrects.
-- Vérifier la personnalisation du menu.
-- Vérifier le refus des accès non autorisés côté serveur.
-- Tester la visibilité du mot de passe.
-- Vérifier la conservation de la session après actualisation.
-- Tester la confirmation de déconnexion.
-- Vérifier l'impossibilité d'accéder aux pages protégées après déconnexion.
-- Tester l'affichage sur ordinateur et mobile.
+## Vérification de l’interface
 
-## 9. État et limites de la livraison
-
-Les interfaces ont été développées et testées avec un backend Django de référence dans un environnement local isolé.
-
-L'intégration avec le backend définitif de l'équipe et la validation complète des critères d'acceptation restent nécessaires.
-
-La création des comptes (US02) et l'attribution des rôles (US03) ne font pas partie de cette contribution.
-
-L'ancien prototype est conservé dans l'historique Git.
-
-## 10. Informations du projet
-
-- **Projet :** SiraSanté
-- **Équipe :** SiraCare
-- **Groupe :** G2
-- **Sprint :** 1
-- **Module :** M1
-- **User Story :** US01 — Connexion à l'application
+1. Ouvrir une page protégée sans session. Tester un mot de passe incorrect, puis une connexion valide. Vérifier la destination et recharger la page.
+2. Comparer les liens et les accès directs avec le tableau pour ACCUEIL, CAISSIER, MEDECIN_CHEF et un superutilisateur.
+3. Tester la création d’un compte et un doublon. Vérifier les messages.
+4. Annuler puis confirmer la déconnexion. Vérifier que l’accueil exige à nouveau la connexion.
+5. Sur ordinateur et mobile, contrôler les champs, le bouton de visibilité, les cartes et le menu. Sur petit écran, vérifier aussi la fermeture du menu avec Échap.
