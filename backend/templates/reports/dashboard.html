@@ -1,0 +1,77 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<h1>Tableau de bord — SiraSanté</h1>
+
+<p>Indicateurs pour la période sélectionnée.</p>
+
+<form method="get" class="card">
+    <label for="date_debut">Date de début</label>
+    <input type="date" id="date_debut" name="date_debut"
+           value="{{ date_debut|date:'Y-m-d' }}" required>
+
+    <label for="date_fin">Date de fin</label>
+    <input type="date" id="date_fin" name="date_fin"
+           value="{{ date_fin|date:'Y-m-d' }}" required>
+
+    <button type="submit">Afficher</button>
+</form>
+
+{% if erreur_periode %}
+<p class="error">La date de début doit être antérieure ou égale à la date de fin. La période du mois en cours est affichée.</p>
+{% endif %}
+
+<div class="card">
+    <h2>Indicateurs</h2>
+
+    <p>
+        Visites urgentes enregistrées :
+        <strong>{{ nombre_urgences }}</strong>
+    </p>
+
+    <p>
+        Patients effectivement pris en charge :
+        <strong>Indisponible</strong>
+    </p>
+    <p>
+        Cet indicateur sera disponible lorsque le processus de fin de prise
+        en charge sera implémenté et enregistré dans les visites.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Historique des connexions du personnel</h2>
+
+    {% if connexions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Utilisateur</th>
+                <th>Rôle</th>
+                <th>Connexion</th>
+                <th>Déconnexion</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for connexion in connexions %}
+            <tr>
+                <td>{{ connexion.utilisateur.username }}</td>
+                <td>{{ connexion.utilisateur.get_role_display }}</td>
+                <td>{{ connexion.date_connexion|date:"d/m/Y H:i:s" }}</td>
+                <td>
+                    {% if connexion.date_deconnexion %}
+                        {{ connexion.date_deconnexion|date:"d/m/Y H:i:s" }}
+                    {% else %}
+                        Non enregistrée
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Aucune connexion enregistrée pour cette période.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

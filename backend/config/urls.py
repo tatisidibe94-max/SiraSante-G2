@@ -10,4 +10,5 @@ urlpatterns = [
     path("comptes/nouveau/", views.create_account, name="create_account"),
     path("dossier-medical/demo/", views.medical_demo, name="medical_demo"),
     path("patients/", include("patients.urls")),
+    path("rapports/", include("reports.urls")),
 ]
