@@ -10,6 +10,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 
 from accounts.decorators import roles_required
 from accounts.models import User
+from consultations.models import Consultation
 
 from .models import Patient
 from .forms import PatientForm, VisiteForm
@@ -233,6 +234,13 @@ def detail_patient(request, id_patient):
 
     visites = patient.visites.all().order_by("-date_arrivee")
 
+    consultations = None
+    if request.user.role == User.Role.SOIGNANT:
+        consultations = Consultation.objects.filter(
+            patient=patient
+        ).select_related("soignant", "visite")
+
+
     # Le QR code contient uniquement l'URL de la fiche patient.
     url_fiche = request.build_absolute_uri(request.path)
     image_qr = qrcode.make(url_fiche)
@@ -252,6 +260,7 @@ def detail_patient(request, id_patient):
     return render(request, "patients/detail_patient.html", {
         "patient": patient,
         "visites": visites,
+        "consultations": consultations,
         "qr_code_data": qr_code_data,
         "retour_verification_doublon": retour_verification,
     })
