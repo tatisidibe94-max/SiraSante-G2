@@ -1,4 +1,4 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 
 {% block content %}
 <h1>Tableau de bord — SiraSanté</h1>
@@ -31,11 +31,12 @@
 
     <p>
         Patients effectivement pris en charge :
-        <strong>Indisponible</strong>
+        <strong>{{ patients_pris_en_charge }}</strong>
     </p>
+
     <p>
-        Cet indicateur sera disponible lorsque le processus de fin de prise
-        en charge sera implémenté et enregistré dans les visites.
+        Consultations réalisées :
+        <strong>{{ nombre_consultations }}</strong>
     </p>
 </div>
 

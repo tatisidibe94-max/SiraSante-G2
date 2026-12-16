@@ -9,7 +9,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -22,6 +22,7 @@ from reportlab.platypus import (
 )
 
 from patients.models import Visite
+from consultations.models import Consultation
 from .models import ConnexionUtilisateur
 
 
@@ -29,6 +30,11 @@ def get_report_data(date_debut, date_fin):
     visites = Visite.objects.filter(
         date_arrivee__date__gte=date_debut,
         date_arrivee__date__lte=date_fin,
+    )
+
+    consultations = Consultation.objects.filter(
+        date_consultation__date__gte=date_debut,
+        date_consultation__date__lte=date_fin,
     )
 
     connexions = (
@@ -45,8 +51,11 @@ def get_report_data(date_debut, date_fin):
         "date_debut": date_debut,
         "date_fin": date_fin,
         "nombre_urgences": visites.filter(urgence=True).count(),
+        "nombre_consultations": consultations.count(),
+        "patients_pris_en_charge": consultations.values(
+            "patient_id"
+        ).distinct().count(),
         "connexions": connexions,
-        "patients_pris_en_charge": None,
     }
 
 
@@ -77,15 +86,20 @@ def export_excel(data):
     ])
     sheet.append([
         "Patients effectivement pris en charge",
-        "Indisponible",
-        "Processus de fin de prise en charge non implémenté",
+        data["patients_pris_en_charge"],
+        "Patients distincts ayant eu au moins une consultation",
+    ])
+    sheet.append([
+        "Consultations réalisées",
+        data["nombre_consultations"],
+        "Nombre total de consultations enregistrées",
     ])
 
     for cell in sheet[6]:
         cell.font = Font(bold=True)
         cell.fill = PatternFill("solid", fgColor="D9EAF7")
 
-    for row in sheet.iter_rows(min_row=6, max_row=8, min_col=1, max_col=3):
+    for row in sheet.iter_rows(min_row=6, max_row=9, min_col=1, max_col=3):
         for cell in row:
             cell.alignment = Alignment(vertical="center", wrap_text=True)
 
@@ -181,8 +195,13 @@ def export_pdf(data):
         ],
         [
             "Patients effectivement pris en charge",
-            "Indisponible",
-            "Fin de prise en charge non encore enregistrée",
+            str(data["patients_pris_en_charge"]),
+            "Patients distincts ayant eu au moins une consultation",
+        ],
+        [
+            "Consultations réalisées",
+            str(data["nombre_consultations"]),
+            "Nombre total de consultations enregistrées",
         ],
     ]
 

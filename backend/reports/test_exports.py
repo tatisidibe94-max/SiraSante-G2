@@ -6,6 +6,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from patients.models import Patient, Visite
+from consultations.models import Consultation
 from .models import ConnexionUtilisateur
 from .exports import get_report_data
 
@@ -146,3 +147,55 @@ class DashboardExportTests(TestCase):
             data["connexions"].first().pk,
             connexion_decembre.pk,
         )
+
+
+class ConsultationReportTests(TestCase):
+    def setUp(self):
+        self.soignant = User.objects.create_user(
+            username="soignant_m6",
+            password="TestPass123!",
+            role=User.Role.SOIGNANT,
+        )
+
+    def creer_patient(self, nom):
+        return Patient.objects.create(
+            nom=nom,
+            prenom="Test",
+            date_naissance=date(1998, 5, 12),
+            sexe="F",
+            telephone="76123456",
+        )
+
+    def creer_consultation(self, patient, date_consultation):
+        visite = Visite.objects.create(
+            patient=patient,
+            service="CURATIVE",
+        )
+        return Consultation.objects.create(
+            patient=patient,
+            visite=visite,
+            soignant=self.soignant,
+            date_consultation=timezone.make_aware(
+                datetime(*date_consultation)
+            ),
+            motif="Consultation de test",
+            observations="Observations de test",
+            diagnostic="Diagnostic de test",
+        )
+
+    def test_indicateurs_comptent_patients_distincts_et_consultations(self):
+        patient_a = self.creer_patient("Diallo")
+        patient_b = self.creer_patient("Traore")
+
+        self.creer_consultation(patient_a, (2026, 12, 5, 10, 0))
+        self.creer_consultation(patient_a, (2026, 12, 15, 10, 0))
+        self.creer_consultation(patient_b, (2026, 12, 20, 10, 0))
+        self.creer_consultation(patient_b, (2026, 11, 20, 10, 0))
+
+        data = get_report_data(
+            date(2026, 12, 1),
+            date(2026, 12, 31),
+        )
+
+        self.assertEqual(data["patients_pris_en_charge"], 2)
+        self.assertEqual(data["nombre_consultations"], 3)

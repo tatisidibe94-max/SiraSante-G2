@@ -1,4 +1,4 @@
-import calendar
+﻿import calendar
 
 from django.shortcuts import render
 from django.utils import timezone
@@ -6,6 +6,7 @@ from django.utils import timezone
 from accounts.decorators import roles_required
 from accounts.models import User
 from patients.models import Visite
+from consultations.models import Consultation
 
 from .models import ConnexionUtilisateur
 from .periods import get_selected_period
@@ -30,6 +31,11 @@ def dashboard(request):
         date_arrivee__date__lte=date_fin,
     )
 
+    consultations = Consultation.objects.filter(
+        date_consultation__date__gte=date_debut,
+        date_consultation__date__lte=date_fin,
+    )
+
     connexions = ConnexionUtilisateur.objects.filter(
         date_connexion__date__gte=date_debut,
         date_connexion__date__lte=date_fin,
@@ -39,9 +45,13 @@ def dashboard(request):
         "date_debut": date_debut,
         "date_fin": date_fin,
         "nombre_urgences": visites.filter(urgence=True).count(),
+        "nombre_consultations": consultations.count(),
+        "patients_pris_en_charge": consultations.values(
+            "patient_id"
+        ).distinct().count(),
         "connexions": connexions[:50],
         "erreur_periode": erreur_periode,
-        "patients_pris_en_charge_disponible": False,
+        "patients_pris_en_charge_disponible": True,
     }
 
     return render(request, "reports/dashboard.html", context)
