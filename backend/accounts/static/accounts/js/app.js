@@ -11,6 +11,18 @@ if (password && eye) {
   });
 }
 
+document.querySelectorAll(".account .eye-button").forEach(button => {
+  const input = document.getElementById(button.getAttribute("aria-controls"));
+  const label = button.dataset.label;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    button.setAttribute("aria-label", (show ? "Masquer" : "Afficher") + " le champ « " + label + " »");
+    button.classList.toggle("visible", show);
+  });
+});
+
 const toggle = document.querySelector("#toggle");
 const menu = document.querySelector("#menu");
 

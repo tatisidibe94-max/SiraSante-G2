@@ -1,12 +1,61 @@
 {% extends "base.html" %}
 {% block title %}Créer un compte{% endblock %}
 {% block content %}
-<section class="panel">
-<h1>Créer un compte du personnel</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button class="primary" type="submit">Créer le compte</button>
-</form>
-</section>
+  <section class="panel account">
+    <h1>Créer un compte du personnel</h1>
+    <p>Les champs marqués d’un <strong>*</strong> sont obligatoires.</p>
+    {% if form.errors %}
+      <div class="error" role="alert">
+        Vérifiez les champs signalés et saisissez à nouveau les deux mots de passe.
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <div class="account-fields">
+        {% for field in form %}
+          {% if field.name == "first_name" %}
+            <h2>Identité du personnel</h2>
+          {% elif field.name == "username" %}
+            <h2>Accès à l’application</h2>
+          {% endif %}
+          <div>
+            <label for="{{ field.id_for_label }}">
+              {{ field.label }}
+              {% if field.field.required %}<strong aria-hidden="true">*</strong>{% else %}(facultatif){% endif %}
+            </label>
+            {% if field.field.widget.input_type == "password" %}
+              <div class="password-field">
+                {{ field }}
+                <button class="eye-button" type="button" hidden
+                        aria-controls="{{ field.id_for_label }}" data-label="{{ field.label }}"
+                        aria-label="Afficher le champ « {{ field.label }} »">
+                  <span class="eye" aria-hidden="true"></span>
+                </button>
+              </div>
+            {% else %}
+              {{ field }}
+            {% endif %}
+            {% if field.name == "username" and field.errors.as_data.0.code == "unique" %}
+              <p class="errorlist" id="{{ field.auto_id }}_error">Cet identifiant est déjà utilisé. Choisissez-en un autre.</p>
+            {% else %}
+              {{ field.errors }}
+            {% endif %}
+            {% if field.name == "username" %}
+              <small id="{{ field.auto_id }}_helptext">Choisissez un identifiant unique.</small>
+            {% elif field.name == "password2" %}
+              <small id="{{ field.auto_id }}_helptext">Recopiez le mot de passe initial.</small>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      <div class="password-rules" id="{{ form.password1.auto_id }}_helptext">
+        {{ form.password1.help_text|safe }}
+      </div>
+      <div class="account-actions">
+        <a href="{% url 'home' %}">Annuler</a>
+        <button class="primary" type="submit">Créer le compte</button>
+      </div>
+    </form>
+  </section>
 {% endblock %}
