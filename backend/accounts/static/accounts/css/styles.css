@@ -339,6 +339,59 @@ h3 { margin: 12px 0 6px; font-size: 17px; }
 .dialog h1 { margin-top: 12px; }
 .cancel { display: block; margin-top: 16px; }
 
+/* Création d'un compte du personnel */
+.account { width: min(100%, 760px); }
+.account h1 { margin-bottom: 6px; }
+.account strong, .account h2 { color: var(--green); }
+.account-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+.account h2 {
+  grid-column: 1 / -1;
+  font-size: 16px;
+  margin: 6px 0 0;
+  border-top: 1px solid #dde6e5;
+  padding-top: 16px;
+}
+.account select { min-height: 46px; }
+.account small, .password-rules { color: var(--muted); }
+.password-rules {
+  background: #f0f8f5;
+  border-radius: 9px;
+  padding: 12px 16px;
+  margin: 16px 0 22px;
+}
+.password-rules ul { margin: 0; padding-left: 17px; }
+.account .error { margin-bottom: 16px; }
+.account .errorlist { list-style: none; padding: 0; margin: 3px 0; }
+.account [aria-invalid="true"] { border-color: #a2222a; }
+.success:has(+ .account) {
+  width: min(100%, 760px);
+  margin: 0 auto 16px;
+  background: #def5ea;
+  padding: 14px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+.account-actions { display: flex; justify-content: flex-end; gap: 12px; }
+.account-actions .primary { width: auto; padding: 0 24px; }
+.account-actions a {
+  border: 1px solid var(--green);
+  border-radius: 7px;
+  padding: 11px 24px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+.account-actions a:hover { background: #edf8f3; }
+
+@media (max-width: 600px), (min-width: 761px) and (max-width: 900px) {
+  .account-fields { grid-template-columns: 1fr; }
+  .account-actions { flex-direction: column-reverse; }
+}
+
 @media (max-width: 760px) {
   input, select { font-size: 16px; }
   .app { display: flex; flex-direction: column; }

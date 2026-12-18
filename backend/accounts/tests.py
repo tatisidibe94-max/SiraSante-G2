@@ -52,11 +52,44 @@ class M1AccountCreationTests(TestCase):
             "password1": "PersonnelPass123!",
             "password2": "PersonnelPass123!",
         })
-        self.assertEqual(response.status_code, 302)
+        self.assertRedirects(response, reverse("create_account"), fetch_redirect_response=False)
+        page = self.client.get(reverse("create_account"))
+        self.assertContains(page, "Le compte du personnel a été créé avec succès.")
         user = User.objects.get(username="aminata")
         self.assertEqual(user.first_name, "Aminata")
         self.assertEqual(user.role, User.Role.ACCUEIL)
         self.assertTrue(user.check_password("PersonnelPass123!"))
+        self.assertEqual(user.last_name, "Diallo")
+        self.client.logout()
+        login = self.client.post(reverse("login"), {
+            "username": "aminata",
+            "password": "PersonnelPass123!",
+        }, follow=True)
+        self.assertRedirects(login, reverse("home"))
+        self.assertEqual(login.wsgi_request.user, user)
+
+    def test_creation_form_controls(self):
+        self.client.force_login(self.admin)
+        response = self.client.get(reverse("create_account"))
+        self.assertContains(response, 'aria-controls="id_password1"')
+        self.assertContains(response, 'aria-controls="id_password2"')
+        self.assertContains(response, f'href="{reverse("home")}">Annuler</a>')
+
+    def test_password_mismatch_keeps_identifier_without_creating_account(self):
+        self.client.force_login(self.admin)
+        response = self.client.post(reverse("create_account"), {
+            "first_name": "Awa",
+            "last_name": "Test",
+            "username": "awa_test",
+            "role": User.Role.CAISSIER,
+            "password1": "PersonnelPass123!",
+            "password2": "AutrePass456!",
+        })
+        self.assertTrue(response.context["form"].has_error("password2", "password_mismatch"))
+        self.assertContains(response, 'value="awa_test"')
+        self.assertNotContains(response, "PersonnelPass123!")
+        self.assertFalse(User.objects.filter(username="awa_test").exists())
+
     def test_duplicate_username_is_rejected(self):
         self.client.force_login(self.admin)
         response = self.client.post(reverse("create_account"), {
@@ -68,6 +101,9 @@ class M1AccountCreationTests(TestCase):
             "password2": "PersonnelPass123!",
         })
         self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context["form"].has_error("username", "unique"))
+        self.assertContains(response, 'id="id_username_error"')
+        self.assertContains(response, "Cet identifiant est déjà utilisé.")
         self.assertEqual(User.objects.filter(username="administrateur").count(), 1)
     def test_non_admin_cannot_create_personnel_account(self):
         user = User.objects.create_user(
