@@ -3,7 +3,6 @@ from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
-from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect, render
 from .forms import LoginForm, PersonnelCreationForm
 from .decorators import roles_required
@@ -39,10 +38,8 @@ def home(request):
 
 
 @never_cache
-@login_required
+@roles_required(User.Role.MEDECIN_CHEF)
 def create_account(request):
-    if not request.user.is_superuser:
-        raise PermissionDenied
     if request.method == "POST":
         form = PersonnelCreationForm(request.POST)
         if form.is_valid():

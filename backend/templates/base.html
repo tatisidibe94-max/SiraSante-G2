@@ -42,7 +42,7 @@
             <svg aria-hidden="true"><use href="#folder"/></svg>Zone médicale (démo)
           </a>
         {% endif %}
-        {% if user.is_superuser %}
+        {% if user.role == "MEDECIN_CHEF" %}
           <a href="{% url 'create_account' %}" {% if route == 'create_account' %}aria-current="page"{% endif %}>
             <svg aria-hidden="true"><use href="#people"/></svg>Créer un compte du personnel
           </a>
