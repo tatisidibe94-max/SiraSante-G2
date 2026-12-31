@@ -27,3 +27,7 @@ class PersonnelCreationForm(UserCreationForm):
             "username": "Identifiant",
             "role": "Rôle",
         }
+
+
+class RoleForm(forms.Form):
+    role = forms.ChoiceField(choices=User.Role.choices, label="Nouveau rôle")

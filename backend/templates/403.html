@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Accès refusé{% endblock %}
+{% block content %}
+<section class="panel dialog">
+  <strong>403</strong>
+  <h1>Accès refusé</h1>
+  <p>Votre compte ne permet pas cette opération.</p>
+  <a href="{% url 'home' %}">Revenir à l’accueil</a>
+</section>
+{% endblock %}

@@ -410,3 +410,16 @@ h3 { margin: 12px 0 6px; font-size: 17px; }
 
 .profile, .profile div, .app main, .welcome div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .top strong { display: none; } }
+
+.directory { max-width: 960px; margin: auto; }
+.person, .person form { display: flex; align-items: center; gap: 16px; }
+.person { justify-content: space-between; background: white; padding: 20px; border: 1px solid #d5e6de; border-radius: 14px; margin-top: 16px; }
+.person h3, .person label, .person .primary { margin: 0; }
+.person p { color: var(--green); margin: 6px 0 0; }
+.person form { align-items: end; }
+.person .primary { width: auto; padding-inline: 18px; }
+.person div { min-width: 0; }
+.person select { min-height: 46px; }
+@media (max-width: 1050px) {
+  .person, .person form { flex-direction: column; align-items: stretch; }
+}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Rôles du personnel{% endblock %}
+{% block content %}
+<section class="directory">
+  <h1>Rôles du personnel</h1>
+  <p>Les nouveaux droits s’appliquent dès la prochaine page consultée.</p>
+  <a href="{% url 'create_account' %}">+ Créer un compte</a>
+  {% for agent in agents %}
+    <article class="person">
+      <div>
+        <h3>{{ agent.get_full_name|default:agent.username }}</h3>
+        <small>@{{ agent.username }}{% if not agent.is_active %} · Inactif{% endif %}</small>
+        <p>{{ agent.get_role_display|default:"Rôle non attribué" }}</p>
+      </div>
+      {% if agent.pk == user.pk %}
+        <small>Votre compte</small>
+      {% elif agent.is_staff or agent.is_superuser %}
+        <small>Compte technique protégé</small>
+      {% else %}
+        <form method="post" action="{% url 'change_role' agent.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="previous" value="{{ agent.role }}">
+          <div>
+            <label for="role-{{ agent.pk }}">Rôle de {{ agent.username }}</label>
+            <select id="role-{{ agent.pk }}" name="role" required>
+              {% for code, label in roles %}
+                <option value="{{ code }}" {% if code == agent.role %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="primary">Enregistrer</button>
+        </form>
+      {% endif %}
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

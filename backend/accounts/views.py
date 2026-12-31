@@ -3,8 +3,9 @@ from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
-from django.shortcuts import redirect, render
-from .forms import LoginForm, PersonnelCreationForm
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+from .forms import RoleForm, LoginForm, PersonnelCreationForm
 from .decorators import roles_required
 from .models import User
 
@@ -62,3 +63,32 @@ def create_account(request):
 @roles_required(User.Role.MEDECIN_CHEF)
 def medical_demo(request):
     return render(request, "accounts/medical_demo.html")
+
+
+@never_cache
+@roles_required(User.Role.MEDECIN_CHEF)
+def personnel(request):
+    agents = User.objects.order_by("last_name", "first_name", "username")
+    return render(request, "accounts/roles.html", {"agents": agents, "roles": User.Role.choices})
+
+
+@never_cache
+@roles_required(User.Role.MEDECIN_CHEF)
+@require_POST
+def change_role(request, pk):
+    agent = get_object_or_404(User, pk=pk)
+    form = RoleForm(request.POST)
+    if agent.pk == request.user.pk or agent.is_staff or agent.is_superuser:
+        return render(request, "403.html", status=403)
+    if form.is_valid():
+        role = form.cleaned_data["role"]
+        updated = User.objects.filter(
+            pk=pk, is_staff=False, is_superuser=False, role=request.POST.get("previous")
+        ).update(role=role)
+        if updated:
+            messages.success(request, f"Rôle de {agent.username} mis à jour.")
+        else:
+            messages.error(request, "Le compte a changé. Vérifiez son rôle avant de réessayer.")
+    else:
+        messages.error(request, "Sélectionnez un rôle valide.")
+    return redirect("personnel")

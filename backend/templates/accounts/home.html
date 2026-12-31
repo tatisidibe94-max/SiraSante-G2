@@ -25,6 +25,7 @@
       <a href="{% url 'medical_demo' %}"><svg aria-hidden="true"><use href="#folder"/></svg><h3>Zone médicale</h3><p>Ouvrir la démonstration →</p></a>
     {% endif %}
     {% if user.role == "MEDECIN_CHEF" %}
+      <a href="{% url 'personnel' %}"><svg aria-hidden="true"><use href="#people"/></svg><h3>Rôles du personnel</h3><p>Consulter et modifier →</p></a>
       <a href="{% url 'create_account' %}"><svg aria-hidden="true"><use href="#people"/></svg><h3>Personnel</h3><p>Créer un compte du personnel →</p></a>
     {% endif %}
     <a href="{% url 'logout' %}"><svg aria-hidden="true"><use href="#exit"/></svg><h3>Ma session</h3><p>Se déconnecter →</p></a>
