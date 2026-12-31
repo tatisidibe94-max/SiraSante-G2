@@ -1,3 +1,4 @@
+from django.views.decorators.cache import never_cache
 from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
@@ -7,26 +8,37 @@ from django.shortcuts import redirect, render
 from .forms import LoginForm, PersonnelCreationForm
 from .decorators import roles_required
 from .models import User
+
+
 class SiraLoginView(LoginView):
     template_name = "accounts/login.html"
     authentication_form = LoginForm
     def form_invalid(self, form):
-        messages.error(
-            self.request,
-            "Identifiant ou mot de passe incorrect."
-        )
+        if form.non_field_errors():
+            messages.error(self.request, "Identifiant ou mot de passe incorrect.")
         return super().form_invalid(form)
+
+
 def login_view(request):
     return SiraLoginView.as_view()(request)
+
+
+@never_cache
 @login_required
 def logout_view(request):
     if request.method == "POST":
         logout(request)
         return redirect("login")
     return render(request, "accounts/confirm_logout.html")
+
+
+@never_cache
 @login_required
 def home(request):
     return render(request, "accounts/home.html")
+
+
+@never_cache
 @login_required
 def create_account(request):
     if not request.user.is_superuser:
@@ -47,6 +59,9 @@ def create_account(request):
         "accounts/create_account.html",
         {"form": form}
     )
+
+
+@never_cache
 @roles_required(User.Role.MEDECIN_CHEF)
 def medical_demo(request):
     return render(request, "accounts/medical_demo.html")

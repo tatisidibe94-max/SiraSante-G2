@@ -19,11 +19,9 @@
   </section>
   <h2>Mes rubriques</h2>
   <div class="tiles">
-    {% if user.role == "ACCUEIL" %}
-      <article><svg aria-hidden="true"><use href="#people"/></svg><h3>Réception</h3><p>À venir</p></article>
-    {% elif user.role == "CAISSIER" %}
-      <article><svg aria-hidden="true"><use href="#cash"/></svg><h3>Caisse</h3><p>À venir</p></article>
-    {% elif user.role == "MEDECIN_CHEF" %}
+    {% if user.planned_section %}
+        <article><svg aria-hidden="true"><use href="#folder"/></svg><h3>{{ user.planned_section }}</h3><p>À venir</p></article>
+      {% elif user.role == "MEDECIN_CHEF" %}
       <a href="{% url 'medical_demo' %}"><svg aria-hidden="true"><use href="#folder"/></svg><h3>Zone médicale</h3><p>Ouvrir la démonstration →</p></a>
     {% endif %}
     {% if user.is_superuser %}

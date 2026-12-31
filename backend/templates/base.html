@@ -35,11 +35,9 @@
         <a href="{% url 'home' %}" {% if route == 'home' %}aria-current="page"{% endif %}>
           <svg aria-hidden="true"><use href="#home"/></svg>Accueil
         </a>
-        {% if user.role == "ACCUEIL" %}
-          <span><svg aria-hidden="true"><use href="#people"/></svg>Réception <small>À venir</small></span>
-        {% elif user.role == "CAISSIER" %}
-          <span><svg aria-hidden="true"><use href="#cash"/></svg>Caisse <small>À venir</small></span>
-        {% elif user.role == "MEDECIN_CHEF" %}
+        {% if user.planned_section %}
+        <span><svg aria-hidden="true"><use href="#folder"/></svg>{{ user.planned_section }} <small>À venir</small></span>
+      {% elif user.role == "MEDECIN_CHEF" %}
           <a href="{% url 'medical_demo' %}" {% if route == 'medical_demo' %}aria-current="page"{% endif %}>
             <svg aria-hidden="true"><use href="#folder"/></svg>Zone médicale (démo)
           </a>
